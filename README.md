@@ -1,5 +1,7 @@
 # Shoaib Arshad — Portfolio
 
+![Language](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=white) ![Platform](https://img.shields.io/badge/platform-Web-24292F?logo=project&logoColor=white) [![Live Demo](https://img.shields.io/badge/Live_Demo-visit-2EA44F?logo=vercel&logoColor=white)](https://portfolio-nu-two-x4gg3afb9u.vercel.app) ![Stars](https://img.shields.io/github/stars/shoaibarshad80/Portfolio?style=social) ![Last%20Commit](https://img.shields.io/github/last-commit/shoaibarshad80/Portfolio/main?label=last%20commit)
+
 > Personal portfolio website for Shoaib Arshad, Full Stack Web Developer & Java Desktop Application Developer.
 
 Built with **React 19**, **Vite 8**, and **Tailwind CSS 3**. No Next.js, no other frameworks — pure React.
@@ -83,3 +85,9 @@ public/og-image.jpg          → AI-generated social card
 ## 🛠 Admin panel
 
 `/admin` — in-session content editor for personal info, projects and skills (changes reset on reload; edit `src/data/portfolio.js` to persist).
+
+---
+
+⭐ **Found this project useful? Give it a star — it really helps!**
+
+Connect: [GitHub](https://github.com/shoaibarshad80) · [Portfolio](https://shoaibarshad-seven.vercel.app) · [LinkedIn](https://linkedin.com/in/shoaib-arshad-24200339b)
