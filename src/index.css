@@ -866,6 +866,13 @@ input::placeholder, textarea::placeholder { color: rgb(var(--text-muted)); }
   justify-content: center;
 }
 
+/* v36 — touch users have no keyboard: hide the palette's ↑/↓/↵/ESC chips
+   (and the hint bar text) under coarse pointers. The command count stays. */
+@media (pointer: coarse) {
+  .cmd-hint { display: none; }
+  .cmdk-panel .kbd { display: none; }
+}
+
 /* ─── Accessibility: prefers-reduced-motion ──────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1799,9 +1806,11 @@ html.custom-cursor textarea { cursor: text; }
   align-items: flex-end;
   min-height: 150px;
   padding: 1.1rem;
+  /* v36: accent washes raised (26->38%, cyan .14->.22) — the art panels used
+     to read as near-black empty boxes on the dark cards */
   background:
-    radial-gradient(ellipse 80% 90% at 18% 12%, color-mix(in srgb, var(--acc, #818cf8) 26%, transparent) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 80% at 88% 86%, rgba(34, 211, 238, 0.14) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 90% at 18% 12%, color-mix(in srgb, var(--acc, #818cf8) 38%, transparent) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 80% at 88% 86%, rgba(34, 211, 238, 0.22) 0%, transparent 58%),
     linear-gradient(160deg, rgb(var(--bg-secondary)) 0%, rgb(var(--bg-card)) 100%);
   overflow: hidden;
 }
@@ -1809,8 +1818,8 @@ html.custom-cursor textarea { cursor: text; }
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(129, 140, 248, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(129, 140, 248, 0.055) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(129, 140, 248, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.09) 1px, transparent 1px);
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 78%);
@@ -1849,26 +1858,28 @@ html.custom-cursor textarea { cursor: text; }
 }
 .eshop-mock {
   position: relative;
-  width: min(76%, 290px);
+  /* v36: 76%->84%, panel + border brightened so the storefront wireframe is
+     clearly visible instead of a ghost outline in a black card */
+  width: min(84%, 330px);
   margin-inline: auto;
   padding: 0.55rem;
   display: grid;
   gap: 0.45rem;
-  border: 1px solid color-mix(in srgb, var(--acc, #818cf8) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acc, #818cf8) 58%, transparent);
   border-bottom: none;
   border-radius: 0.65rem 0.65rem 0 0;
-  background: rgb(var(--bg-card) / 0.6);
-  box-shadow: 0 -14px 36px -20px color-mix(in srgb, var(--acc, #818cf8) 50%, transparent);
+  background: rgb(var(--bg-card) / 0.88);
+  box-shadow: 0 -14px 36px -20px color-mix(in srgb, var(--acc, #818cf8) 55%, transparent);
 }
 .eshop-nav { display: flex; align-items: center; gap: 0.3rem; }
 .eshop-nav i {
   width: 5px; height: 5px; border-radius: 999px;
-  background: color-mix(in srgb, var(--acc, #818cf8) 62%, transparent);
+  background: color-mix(in srgb, var(--acc, #818cf8) 88%, transparent);
 }
 .eshop-cart {
   margin-left: auto;
   width: 13px; height: 9px;
-  border: 1.5px solid color-mix(in srgb, var(--acc, #818cf8) 70%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--acc, #818cf8) 92%, transparent);
   border-radius: 2px;
   position: relative;
 }
@@ -1883,14 +1894,14 @@ html.custom-cursor textarea { cursor: text; }
 .eshop-hero {
   height: 34px;
   border-radius: 6px;
-  background: linear-gradient(120deg, color-mix(in srgb, var(--acc, #818cf8) 55%, transparent), rgba(34, 211, 238, 0.28));
+  background: linear-gradient(120deg, color-mix(in srgb, var(--acc, #818cf8) 85%, transparent), rgba(34, 211, 238, 0.45));
 }
 .eshop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
 .eshop-grid i {
   height: 26px;
   border-radius: 5px;
-  background: rgb(var(--bg-hover));
-  border: 1px solid rgb(var(--border-mid));
+  background: color-mix(in srgb, var(--acc, #818cf8) 16%, rgb(var(--bg-hover)));
+  border: 1px solid color-mix(in srgb, var(--acc, #818cf8) 42%, transparent);
 }
 
 /* v24 — old CSS-only prof-bar rules removed; the v24 .prof-* block
