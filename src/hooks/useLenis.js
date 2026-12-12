@@ -33,7 +33,7 @@ export default function useLenis() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const instance = new Lenis({
-      lerp: 0.105,
+      lerp: 0.095, /* v35 — a touch more glide; still snappy, never floaty */
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.4,

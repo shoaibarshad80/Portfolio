@@ -122,7 +122,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
           <Link
             to="/"
             onClick={goHome}
-            className="group flex items-center gap-2.5"
+            className="group hit-expand flex items-center gap-2.5"
             aria-label="Back to top"
           >
             <div className="relative w-8 h-8 rounded-full overflow-hidden border border-accent-indigo/35 shadow-md shadow-accent-indigo/10 transition-all duration-300 group-hover:border-accent-indigo group-hover:scale-105 flex-shrink-0">
@@ -167,7 +167,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
               onClick={(e) => onToggleTheme({ x: e.clientX, y: e.clientY })}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-bg-secondary border border-border-subtle text-text-secondary hover:text-accent-indigo hover:border-accent-indigo/40 transition-all"
+              className="hit-expand w-9 h-9 rounded-full flex items-center justify-center bg-bg-secondary border border-border-subtle text-text-secondary hover:text-accent-indigo hover:border-accent-indigo/40 transition-all"
             >
               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -186,7 +186,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden flex flex-col items-center justify-center gap-1.5 p-2.5 -m-1 w-10 h-10"
+              className="hit-expand md:hidden flex flex-col items-center justify-center gap-1.5 p-2.5 -m-1 w-10 h-10"
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
             >

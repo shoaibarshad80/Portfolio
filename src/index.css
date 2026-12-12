@@ -446,17 +446,28 @@ input::placeholder, textarea::placeholder { color: rgb(var(--text-muted)); }
 /* ─── Scroll reveal ──────────────────────────────────────────────────────── */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(26px);
   filter: blur(5px);   /* v21: blur-to-sharp entry */
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .animate-on-scroll.visible {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
+}
+/* v35 — phones skip the blur-to-sharp pass: opacity+translate carries the
+   entrance, and compositor-only transitions keep mid-scroll reveals jank-free
+   on mid-range Android GPUs. Desktop keeps the full cinematic blur. */
+@media (max-width: 767px) {
+  .animate-on-scroll {
+    filter: none;
+    transition:
+      opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 .section-label {
@@ -489,6 +500,39 @@ input::placeholder, textarea::placeholder { color: rgb(var(--text-muted)); }
   color: rgb(var(--text-secondary));
 }
 .contact-link:hover { color: #a5b4fc; }
+
+/* ─── v35 — mobile touch & motion polish ─────────────────────────────────── */
+/* Notch / status-bar safety: lift the nav pill above the iOS safe area
+   (viewport-fit=cover exposes env() — PWA standalone and Safari both benefit). */
+@media (max-width: 767px) {
+  .nav-shell { top: calc(10px + env(safe-area-inset-top, 0px)); }
+}
+@media (min-width: 768px) {
+  .nav-shell { top: calc(12px + env(safe-area-inset-top, 0px)); }
+}
+/* Keep FABs out of the gesture bar on notched phones. */
+.fab-stack { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+/* Hit-area expander: adds invisible touch tolerance around small controls
+   WITHOUT layout shift (pseudo-element extends the clickable box). Visual
+   geometry stays exactly as designed — the pill stays compact (v33 rule). */
+.hit-expand { position: relative; }
+.hit-expand::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+}
+
+/* Touch press feedback — instant, physical response on tap. Mouse users keep
+   hover states; coarse pointers get a springy press instead. */
+@media (hover: none) and (pointer: coarse) {
+  .btn-primary:active,
+  .btn-ghost:active { transform: scale(0.955); transition-duration: 110ms; }
+  .nav-link:active { transform: scale(0.94); }
+  .contact-link { padding: 14px 0; margin: -14px 0; }
+  .contact-link:active { transform: scale(0.96); }
+}
 
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -743,6 +787,7 @@ input::placeholder, textarea::placeholder { color: rgb(var(--text-muted)); }
   gap: 3rem;
   width: max-content;
   animation: marquee 30s linear infinite;
+  will-change: transform; /* v35 — infinite compositor loop stays on its own layer */
 }
 .marquee-track:hover { animation-play-state: paused; }
 @keyframes marquee {
