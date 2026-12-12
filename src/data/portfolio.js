@@ -299,7 +299,7 @@ export const content = {
       "accentHex": "#a5b4fc",
       "badge": "Frontend",
       "date": "Jan 2023",
-      "screenshots": [],
+      "screenshots": ["eshop-home.webp", "eshop-listing.webp"],
       "featured": true,
       "pinned": false
     },

@@ -615,6 +615,28 @@ export function orderArchive(projects, ghCards, pinnedSet) {
 /* ─── Mapper: raw GitHub API repos → ProjectCard-shape objects ─────────────
    curatedUrls: Set of lowercase github URLs already presented as case
    studies — those repos are skipped so nothing appears twice. */
+
+/* v40 — real pictures for the GitHub archive, extracted from the repos
+   themselves (in-repo screenshots / README imagery) and from live-deployment
+   captures, processed into public/screenshots/gh-*.webp. Cards for repos
+   without any extractable imagery keep their designed art panel — honest
+   fallback for console-only C++/Java projects. */
+export const REPO_SHOTS = {
+  "Ludo-browser": ["gh-ludo.webp"],           // LUDO STAR menu capture (final-menu.png in-repo)
+  "coparete": ["gh-coparete.webp"],            // admin dashboard screenshot (download/ in-repo)
+  "Converter-tool": ["gh-converter.webp"],     // live site capture
+  "keybord": ["gh-keybord.webp"],              // live TypeMaster capture
+  "card": ["gh-card.webp"],                    // live Employee ID Card Maker capture
+  "Calculor": ["gh-calculor.webp"],            // live calculator capture
+  "Nexus-project": ["gh-nexus.webp"],          // live Business Nexus capture
+  "Prlor": ["gh-prlor.webp"],                  // live Nisho's Salon capture
+  "expense-tracker-web": ["gh-expense.webp"],  // hero_mockup.png in-repo (site 404s)
+  "pulse-tech": ["gh-pulse.webp"],             // Assets/hero-bg-custom.png in-repo
+  "Fashion-Web": ["gh-fashion.webp"],          // hero image in-repo (site 404s)
+  "Background-Color-change": ["gh-bgchange.webp"], // live capture — the app IS the swatches
+  "Spend-Smart": ["gh-spendsmart-app.webp"],   // assets/images/auth_bg.png in-repo (Flutter app)
+};
+
 export function mapGithubRepos(rawRepos, curatedUrls) {
   const curated = curatedUrls instanceof Set ? curatedUrls : new Set(curatedUrls || []);
   const seen = new Set();
@@ -649,7 +671,7 @@ export function mapGithubRepos(rawRepos, curatedUrls) {
       features: [],
       details: [],
       impact: [],
-      screenshots: [],
+      screenshots: REPO_SHOTS[r.name] || [],
       caseStudy: null,
       source: "github",
       ghMeta: {
