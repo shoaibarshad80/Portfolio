@@ -102,7 +102,7 @@ export default function Hero() {
                   <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </div>
-                <span className="font-mono text-[10px] font-semibold text-emerald-300 uppercase tracking-widest">
+                <span className="font-mono text-[11px] font-semibold text-emerald-300 uppercase tracking-widest">
                   {personal.available ? "Available for opportunities" : "Currently unavailable"}
                 </span>
               </div>
@@ -128,9 +128,9 @@ export default function Hero() {
               </h1>
 
               {/* Typewriter role line */}
-              <div className="flex items-center justify-start gap-2.5 mb-3.5" style={{ "--d": "0.4s" }}>
-                <span className="font-mono text-accent-cyan/50 text-sm select-none">▶</span>
-                <div className="font-display text-base sm:text-xl font-medium text-text-secondary min-h-[24px] sm:min-h-[28px]">
+              <div className="flex items-center justify-start gap-2.5 mb-3.5 min-w-0" style={{ "--d": "0.4s" }}>
+                <span className="font-mono text-accent-cyan/50 text-sm select-none shrink-0">▶</span>
+                <div className="font-display text-base sm:text-xl font-medium text-text-secondary min-h-[24px] sm:min-h-[28px] min-w-0 [overflow-wrap:break-word]">
                   {displayed}
                   <span className="inline-block w-[2px] h-[16px] sm:h-[19px] bg-accent-indigo/80 ml-0.5 animate-blink align-middle rounded-full" />
                 </div>

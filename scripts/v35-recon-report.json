@@ -1,0 +1,116 @@
+{
+ "lenisActive": true,
+ "motion": {
+  "animateOnScroll": 18,
+  "visibleReveals": 0,
+  "marquees": 1,
+  "fixedEls": 0,
+  "backdropFilters": 11,
+  "reducedMotionCSS": true
+ },
+ "tapTargets": [
+  {
+   "tag": "a",
+   "text": "Shoaib Arshad",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "tag": "button",
+   "text": "Switch to light theme",
+   "w": 36,
+   "h": 36
+  },
+  {
+   "tag": "button",
+   "text": "Toggle menu",
+   "w": 40,
+   "h": 40
+  },
+  {
+   "tag": "a",
+   "text": "GitHub",
+   "w": 64,
+   "h": 16
+  },
+  {
+   "tag": "a",
+   "text": "LinkedIn",
+   "w": 78,
+   "h": 16
+  },
+  {
+   "tag": "a",
+   "text": "WhatsApp",
+   "w": 78,
+   "h": 16
+  },
+  {
+   "tag": "button",
+   "text": "Scroll back to top",
+   "w": 40,
+   "h": 40
+  }
+ ],
+ "smallFonts": [
+  {
+   "fs": 10,
+   "text": "Available for opportunitie",
+   "cls": "font-mono text-[10px] font-semibold text"
+  },
+  {
+   "fs": 12,
+   "text": "GitHub",
+   "cls": "contact-link flex items-center gap-1.5 t"
+  },
+  {
+   "fs": 12,
+   "text": "LinkedIn",
+   "cls": "contact-link flex items-center gap-1.5 t"
+  },
+  {
+   "fs": 12,
+   "text": "WhatsApp",
+   "cls": "contact-link flex items-center gap-1.5 t"
+  },
+  {
+   "fs": 11,
+   "text": "CGPA",
+   "cls": "font-mono text-[11px] font-medium text-t"
+  },
+  {
+   "fs": 11,
+   "text": "Production Apps",
+   "cls": "font-mono text-[11px] font-medium text-t"
+  },
+  {
+   "fs": 11,
+   "text": "Live Deployments",
+   "cls": "font-mono text-[11px] font-medium text-t"
+  },
+  {
+   "fs": 11,
+   "text": "Building Software",
+   "cls": "font-mono text-[11px] font-medium text-t"
+  }
+ ],
+ "overflow": {
+  "320": {
+   "scrollW": 320,
+   "clientW": 320,
+   "offenders": []
+  },
+  "360": {
+   "scrollW": 360,
+   "clientW": 360,
+   "offenders": []
+  },
+  "390": {
+   "scrollW": 390,
+   "clientW": 390,
+   "offenders": []
+  }
+ },
+ "pageHeight": 15655,
+ "mobilePageErrors": []
+}
