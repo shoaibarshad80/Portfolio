@@ -42,7 +42,12 @@ const t0 = Date.now();
 const user = await raw(`/api/gh?res=user&user=${GH_USER}`);
 const userMs = Date.now() - t0;
 check("B1 proxy user → 200 with the right login", user.status === 200 && user.body?.login === GH_USER, `${user.status} ${userMs}ms`);
-check("B2 edge-cache headers present (s-maxage=600)", (user.headers.get("cache-control") || "").includes("s-maxage=600"), user.headers.get("cache-control"));
+// Edge-cacheability in EITHER shape: dev/preview passes s-maxage=600 through
+// verbatim; production (Vercel) strips s-maxage from serverless responses and
+// substitutes its own edge-managed max-age — both mean "CDN serves visitors,
+// upstream api.github.com is not hit per-visitor".
+const cc = user.headers.get("cache-control") || "";
+check("B2 edge-cache headers present (s-maxage=600 or Vercel max-age)", /s-maxage=600/.test(cc) || /max-age=(60|600)/.test(cc), cc);
 check("B3 x-gh-stale flag present and healthy", user.headers.get("x-gh-stale") === "0", user.headers.get("x-gh-cache"));
 
 const t1 = Date.now();
