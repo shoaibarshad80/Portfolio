@@ -31,11 +31,23 @@ const browser = await chromium.launch();
 const errors = [];
 
 // B1 — route transition proof (desktop): .page-fade must animate pageIn mid-flight
+// v36 note: one shared context per device class — Vercel's intermittent bot
+// checkpoint sets cookies; a fresh context per block re-rolls the dice
+const ctxD = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const ctxM = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  isMobile: true,
+  hasTouch: true,
+  deviceScaleFactor: 3,
+});
 {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const page = await ctxD.newPage();
   page.on("pageerror", (e) => errors.push("desktop: " + e));
   await page.goto(BASE, { waitUntil: "networkidle" });
-  await page.waitForTimeout(3000);
+  // production: preloader + lazy chunks can outlast any fixed timeout — wait
+  // for real readiness signals instead
+  await page.waitForSelector("a[href='/projects']", { timeout: 25000 });
+  await page.waitForTimeout(900);
   const probe = await page.evaluate(async () => {
     const a = [...document.querySelectorAll("a[href='/projects']")].find((l) => l.offsetParent);
     if (!a) return { err: "no /projects link" };
@@ -50,6 +62,14 @@ const errors = [];
   await page.waitForTimeout(1800);
 
   // B6 — SMS capture is taskbar-free: card img must be 1024x534 now
+  await page.evaluate(() => {
+    document.querySelector("img[src*='sms-']")?.scrollIntoView({ block: "center" });
+  });
+  await page.waitForFunction(() => {
+    const img = document.querySelector("img[src*='sms-']");
+    return img && img.complete && img.naturalWidth > 0;
+  }, { timeout: 15000 });
+  await page.waitForTimeout(500);
   const sms = await page.evaluate(() => {
     const img = [...document.querySelectorAll("img[src*='sms-']")][0];
     return img ? { w: img.naturalWidth, h: img.naturalHeight } : null;
@@ -62,18 +82,16 @@ const errors = [];
 
 // B2..B5 — FAB behavior (mobile coarse-pointer context)
 {
-  const page = await browser.newPage({
-    viewport: { width: 390, height: 844 },
-    isMobile: true,
-    hasTouch: true,
-    deviceScaleFactor: 3,
-  });
+  const page = await ctxM.newPage();
   page.on("pageerror", (e) => errors.push("mobile: " + e));
   await page.goto(BASE, { waitUntil: "networkidle" });
-  await page.waitForTimeout(3200);
+  await page.waitForSelector(".fab-stack", { timeout: 25000 });
+  await page.waitForSelector(".chat-button", { timeout: 15000 });
+  await page.waitForTimeout(2600);
 
   const fabState = () => page.evaluate(() => {
     const el = document.querySelector(".fab-stack");
+    if (!el) return { hidden: null, top: -1, vh: window.innerHeight, missing: true };
     const hidden = el.classList.contains("fab-stack-hidden");
     const r = el.getBoundingClientRect();
     return { hidden, top: Math.round(r.top), vh: window.innerHeight };
@@ -137,9 +155,10 @@ const errors = [];
 
 // B7 — E-Shop art panel brightness (desktop, screenshot -> external PIL check)
 {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.goto(BASE + "/projects", { waitUntil: "networkidle" });
-  await page.waitForTimeout(2600);
+  const page = await ctxD.newPage();
+  await page.goto(BASE + "/projects", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".eshop-mock", { timeout: 30000 });
+  await page.waitForTimeout(1500);
   const art = page.locator(".eshop-mock").first();
   await art.scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
