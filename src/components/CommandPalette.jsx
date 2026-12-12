@@ -134,7 +134,7 @@ export default function CommandPalette() {
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
 
       <div
-        className="relative z-10 w-full max-w-xl rounded-2xl border border-border-mid bg-bg-card/95 backdrop-blur-xl shadow-[0_32px_80px_-16px_rgba(0,0,0,0.8)] overflow-hidden animate-fade-in"
+        className="cmdk-panel relative z-10 w-full max-w-xl rounded-2xl border border-border-mid bg-bg-card/95 backdrop-blur-xl shadow-[0_32px_80px_-16px_rgba(0,0,0,0.8)] overflow-hidden animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search input */}
@@ -205,12 +205,13 @@ export default function CommandPalette() {
           )}
         </div>
 
-        {/* Footer hints */}
+        {/* Footer hints — .cmd-hint spans are keyboard affordances and are
+            hidden on coarse pointers (v36): ↑/↓/↵ mean nothing on touch */}
         <div className="flex items-center gap-4 px-5 py-3 border-t border-border-subtle bg-bg-secondary/60">
-          <span className="flex items-center gap-1.5 font-mono text-[9px] text-text-muted">
+          <span className="cmd-hint flex items-center gap-1.5 font-mono text-[9px] text-text-muted">
             <span className="kbd">↑</span><span className="kbd">↓</span> navigate
           </span>
-          <span className="flex items-center gap-1.5 font-mono text-[9px] text-text-muted">
+          <span className="cmd-hint flex items-center gap-1.5 font-mono text-[9px] text-text-muted">
             <span className="kbd">↵</span> select
           </span>
           <span className="ml-auto font-mono text-[9px] text-text-muted">{filtered.length} commands</span>

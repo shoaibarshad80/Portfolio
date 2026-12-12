@@ -5,17 +5,21 @@ import "../styles/ChatButton.css";
 
 export default function ChatButton() {
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [fabHidden, setFabHidden] = useState(false);
+  /* v36: start hidden. The v25 rule "always visible at y<=320" made the pair
+     float over the hero stats strip on phones (over the tech marquee on
+     desktop) the moment the page loads. They now surface only past the hero
+     on a scroll-up — never while the hero is on screen. */
+  const [fabHidden, setFabHidden] = useState(true);
   const { personal } = usePortfolio();
 
   const toggleChat = () => {
     setIsChatOpen((open) => !open);
   };
 
-  /* v25 UX: on phones the two floating buttons sit over real content
-     (form fields, timeline cards, body text). Hide them while the user
-     scrolls DOWN, reveal on scroll-up / at top — and never hide while
-     the chat panel is open (the button doubles as its close control). */
+  /* v25 UX (v36 revision): hide while scrolling DOWN, reveal on scroll-up —
+     and never show inside the hero zone (y<=320) at all, so nothing overlaps
+     the stats/marquee. Never hide while the chat panel is open (the button
+     doubles as its close control). */
   useEffect(() => {
     if (isChatOpen) {
       // reset on open (async so we don't setState synchronously in the effect)
@@ -30,8 +34,9 @@ export default function ChatButton() {
         const y = window.scrollY;
         const goingDown = y > lastY + 4;
         const goingUp = y < lastY - 4;
-        if (goingDown && y > 320) setFabHidden(true);
-        else if (goingUp || y <= 320) setFabHidden(false);
+        if (y <= 320) setFabHidden(true);        // hero zone — never float over it
+        else if (goingUp) setFabHidden(false);   // reading back up — show
+        else if (goingDown) setFabHidden(true);  // reading down — stay out of the way
         lastY = y;
         ticking = false;
       });
