@@ -4,7 +4,7 @@
 //   GITHUB_TOKEN   env var → PAT with repo contents write access (required
 //                            to enable this driver; otherwise the local file
 //                            driver is used, which only works in dev)
-//   GITHUB_REPO    env var → "owner/repo"   (default: shabii804/Portfolio)
+//   GITHUB_REPO    env var → "owner/repo"   (default: shoaibarshad80/Portfolio)
 //   GITHUB_BRANCH  env var → branch name    (default: main)
 //
 // Saving content commits to main → Vercel rebuilds → the change is live in
@@ -17,7 +17,7 @@ const API = "https://api.github.com";
 export function ghConfig() {
   return {
     token: process.env.GITHUB_TOKEN || "",
-    repo: process.env.GITHUB_REPO || "shabii804/Portfolio",
+    repo: process.env.GITHUB_REPO || "shoaibarshad80/Portfolio",
     branch: process.env.GITHUB_BRANCH || "main",
   };
 }

@@ -67,13 +67,20 @@ const adminJs = files.find((f) => f.startsWith("Admin-") && f.endsWith(".js"));
 const indexJs = files.find((f) => f.startsWith("index-") && f.endsWith(".js"));
 const adminSrc = fs.readFileSync(path.join(distAssets, adminJs), "utf8");
 const indexSrc = fs.readFileSync(path.join(distAssets, indexJs), "utf8");
+// v37 — content is code-split into the usePortfolio chunk, so the pinned-seed
+// check must scan every built JS chunk, not just the entry chunk.
+const allJsSrc = fs
+  .readdirSync(distAssets)
+  .filter((f) => f.endsWith(".js"))
+  .map((f) => fs.readFileSync(path.join(distAssets, f), "utf8"))
+  .join("\n");
 
 check("B1 admin bundle ships the GitHub-archive panel", adminSrc.includes("GitHub archive") && adminSrc.includes("Save archive"));
 check("B2 admin bundle has pin/hide controls", adminSrc.includes("Pinned — click to unpin") && adminSrc.includes("Hidden from the site"));
 check("B3 admin bundle has stale-setting cleanup", adminSrc.includes("no longer on GitHub"));
 check("B4 public bundle mentions pinning", indexSrc.includes("Pinned builds float to the top") || indexSrc.includes("Pinned from the admin panel"));
 check("B5 public bundle pins render badge", indexSrc.includes("data-pinned"));
-check("B6 bundled defaults carry pinned seed", indexSrc.includes("pinned:true") || indexSrc.includes("pinned:!0"));
+check("B6 bundled defaults carry pinned seed", allJsSrc.includes("pinned:true") || allJsSrc.includes("pinned:!0"));
 
 /* ─── PART C — preview runtime ────────────────────────────────────────────── */
 const errors = [];

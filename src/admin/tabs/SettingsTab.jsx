@@ -309,7 +309,7 @@ export function GitHubBridgePanel({ onGhChanged }) {
             <input
               value={repo}
               onChange={(e) => setRepo(e.target.value)}
-              placeholder="shabii804/Portfolio"
+              placeholder="shoaibarshad80/Portfolio"
               spellCheck={false}
               className={`${inputCls} font-mono text-xs`}
             />
@@ -352,7 +352,7 @@ export default function SettingsTab({ status, content, saveContent, onGhChanged,
     ["SUPABASE_URL", env.SUPABASE_URL, "Supabase project URL — instant CMS backend."],
     ["SUPABASE_SERVICE_KEY", env.SUPABASE_SERVICE_KEY, "Supabase service key — unlocks instant saves + 48 MB uploads."],
     ["GITHUB_TOKEN", env.GITHUB_TOKEN, "GitHub CMS driver — saves commit & deploy."],
-    ["GITHUB_REPO", env.GITHUB_REPO, "Custom target repo (defaults to shabii804/Portfolio)."],
+    ["GITHUB_REPO", env.GITHUB_REPO, "Custom target repo (defaults to shoaibarshad80/Portfolio)."],
     ["GITHUB_BRANCH", env.GITHUB_BRANCH, "Custom target branch (defaults to main)."],
     ["CHATBOT_KEY (GLM/Z.AI)", env.CHATBOT_KEY, "Chatbot uses GLM; without it Pollinations fallback is used."],
   ];
@@ -396,7 +396,7 @@ export default function SettingsTab({ status, content, saveContent, onGhChanged,
           {[
             <>
               Create a GitHub <strong className="text-text-primary">fine-grained PAT</strong> with{" "}
-              <em>Contents: Read and write</em> on <code className="font-mono text-[10px] text-accent-cyan">shabii804/Portfolio</code>{" "}
+              <em>Contents: Read and write</em> on <code className="font-mono text-[10px] text-accent-cyan">shoaibarshad80/Portfolio</code>{" "}
               (GitHub → Settings → Developer settings → Fine-grained tokens).
             </>,
             <>
@@ -406,7 +406,7 @@ export default function SettingsTab({ status, content, saveContent, onGhChanged,
                 <div><span className="text-accent-cyan">SUPABASE_URL</span> = https://xxxx.supabase.co <span className="text-text-muted">(instant CMS — recommended)</span></div>
                 <div><span className="text-accent-cyan">SUPABASE_SERVICE_KEY</span> = eyJ…</div>
                 <div><span className="text-accent-cyan">GITHUB_TOKEN</span> = github_pat_…</div>
-                <div><span className="text-accent-cyan">GITHUB_REPO</span> = shabii804/Portfolio <span className="text-text-muted">(optional)</span></div>
+                <div><span className="text-accent-cyan">GITHUB_REPO</span> = shoaibarshad80/Portfolio <span className="text-text-muted">(optional)</span></div>
                 <div><span className="text-accent-cyan">GITHUB_BRANCH</span> = main <span className="text-text-muted">(optional)</span></div>
               </div>
             </>,

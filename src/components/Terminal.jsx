@@ -251,7 +251,7 @@ export default function Terminal() {
       case "github":
       case "gh":
         window.open(personal.github, "_blank", "noreferrer");
-        push([{ k: "ok", text: "Opening github.com/shabii804 — stars, follows and PRs welcome." }]);
+        push([{ k: "ok", text: `Opening ${personal.github.replace(/\/$/, "")} — stars, follows and PRs welcome.` }]);
         break;
 
       case "theme": {

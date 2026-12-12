@@ -118,8 +118,9 @@ function CertificateCard({ cert }) {
   return (
     <TiltCard className="h-full group">
       <article className="h-full flex flex-col rounded-2xl border border-border-subtle bg-bg-card overflow-hidden transition-all duration-300 group-hover:border-[#a78bfa]/45 group-hover:shadow-[0_20px_50px_-24px_rgba(167,139,250,0.45)]">
-        {/* 4:3 visual — uploaded scan or designed placeholder */}
-        <div className="relative aspect-[4/3] overflow-hidden bg-[#0b0d18]">
+        {/* 4:3 visual — uploaded scan or designed placeholder; v37 specular
+            shine sweep (.cert-shine::after) rides the TiltCard group hover */}
+        <div className="cert-shine relative aspect-[4/3] overflow-hidden bg-[#0b0d18]">
           {image ? (
             <img
               src={image}

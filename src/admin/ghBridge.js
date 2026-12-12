@@ -20,7 +20,7 @@ const TOKEN_KEY = "sa-gh-token";
 const REPO_KEY = "sa-gh-repo";
 const BRANCH_KEY = "sa-gh-branch";
 
-const DEFAULT_REPO = "shabii804/Portfolio";
+const DEFAULT_REPO = "shoaibarshad80/Portfolio";
 const DEFAULT_BRANCH = "main";
 const API = "https://api.github.com";
 

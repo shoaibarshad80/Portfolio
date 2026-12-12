@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { usePortfolio } from "../hooks/usePortfolio";
+import { ghUsernameFromUrl } from "../data/githubRepos";
 import SectionHeader from "./motion/SectionHeader";
 
 /* Inline GitHub mark — same path as the header button, so the eyebrow icon
-   and the @shabii804 chip stay visually identical without adding a dep. */
+   and the @username chip stay visually identical without adding a dep. */
 function GithubIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
@@ -21,8 +22,11 @@ function GithubIcon(props) {
    API is rate-limited or offline.
    ──────────────────────────────────────────────────────────────────────────── */
 
-const GH_USER = "shabii804";
-const CACHE_KEY = "gh-activity-cache-v1";
+// v37 — the username is admin-editable: derived from personal.github
+// (/admin → Content → GitHub URL) with a hard fallback. Cache keys are
+// per-username, so pointing the site at another account never serves the
+// previous account's cached data.
+const GH_USER_FALLBACK = "shoaibarshad80";
 const CACHE_TTL = 30 * 60 * 1000; // 30 min
 const LANG_COLORS = {
   JavaScript: "#f1e05a", TypeScript: "#3178c6", Java: "#b07219", "C#": "#178600",
@@ -49,7 +53,7 @@ function timeAgo(iso) {
 function groupEvents(events, max = 6) {
   const byRepo = new Map();
   for (const ev of events || []) {
-    const repo = ev.repo?.name?.replace(/^shabii804\//, "") || "a repository";
+    const repo = ev.repo?.name?.replace(/^[^/]+\//, "") || "a repository";
     const g = byRepo.get(repo) || { repo, commits: 0, starred: false, pr: false, released: false, created: false, latest: ev };
     const p = ev.payload || {};
     if (ev.type === "PushEvent") g.commits += p.size || p.commits?.length || 1;
@@ -72,7 +76,7 @@ function describeGroup(g) {
   return `Activity in ${g.repo}`;
 }
 
-function eventLink(ev) {
+function eventLink(ev, ghUser) {
   const p = ev.payload || {};
   if (ev.type === "PushEvent" && p.commits?.[0]?.sha && ev.repo?.name) {
     return `https://github.com/${ev.repo.name}/commit/${p.commits[0].sha}`;
@@ -80,7 +84,34 @@ function eventLink(ev) {
   if (ev.type === "PullRequestEvent" && p.pull_request?.html_url) return p.pull_request.html_url;
   if (ev.type === "IssuesEvent" && p.issue?.html_url) return p.issue.html_url;
   if (ev.type === "ReleaseEvent" && p.release?.html_url) return p.release.html_url;
-  return ev.repo?.name ? `https://github.com/${ev.repo.name}` : `https://github.com/${GH_USER}`;
+  return ev.repo?.name ? `https://github.com/${ev.repo.name}` : `https://github.com/${ghUser}`;
+}
+
+/* v37 — stat tiles count up from 0 when live data lands (easeOutCubic,
+   skipped entirely under prefers-reduced-motion). */
+function CountUp({ value, duration = 900 }) {
+  const reduced = useMemo(
+    () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+    []
+  );
+  // Reduced motion → static value from the very first paint (no effect churn).
+  const [display, setDisplay] = useState(() => (reduced ? value : 0));
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min((t - t0) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setDisplay(Math.round(eased * value));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value, duration, reduced]);
+
+  return <>{display}</>;
 }
 
 async function fetchJSON(url) {
@@ -94,12 +125,14 @@ async function fetchJSON(url) {
 export default function GitHubActivity({ index = "05" }) {
   const { personal } = usePortfolio();
   const ref = useRef(null);
+  const ghUser = ghUsernameFromUrl(personal.github, GH_USER_FALLBACK);
+  const cacheKey = `gh-activity-cache-v2:${ghUser}`;
   const [state, setState] = useState({ status: "loading", stats: null, languages: null, events: null });
 
   const load = useCallback(async () => {
     // 1) cache
     try {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
       if (cached && Date.now() - cached.ts < CACHE_TTL) {
         setState({ status: "ok", ...cached.data });
         return;
@@ -109,9 +142,9 @@ export default function GitHubActivity({ index = "05" }) {
     // 2) live fetch
     try {
       const [profile, repos, events] = await Promise.all([
-        fetchJSON(`https://api.github.com/users/${GH_USER}`),
-        fetchJSON(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=100`),
-        fetchJSON(`https://api.github.com/users/${GH_USER}/events/public?per_page=30`),
+        fetchJSON(`https://api.github.com/users/${ghUser}`),
+        fetchJSON(`https://api.github.com/users/${ghUser}/repos?sort=pushed&per_page=100`),
+        fetchJSON(`https://api.github.com/users/${ghUser}/events/public?per_page=30`),
       ]);
 
       const stars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
@@ -139,13 +172,13 @@ export default function GitHubActivity({ index = "05" }) {
         events: (events || []).slice(0, 30),
       };
       setState({ status: "ok", ...data });
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch { /* quota */ }
+      try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch { /* quota */ }
     } catch {
       // 3) Live fetch failed (offline / rate-limited) → serve last-known data of
       //    ANY age rather than blank tiles; only show the error state if we have
       //    never successfully loaded.
       try {
-        const stale = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
         if (stale?.data) {
           setState({ status: "ok", stale: true, ...stale.data });
           return;
@@ -153,7 +186,7 @@ export default function GitHubActivity({ index = "05" }) {
       } catch { /* ignore corrupt cache */ }
       setState({ status: "error", stats: null, languages: null, events: null });
     }
-  }, []);
+  }, [cacheKey, ghUser]);
 
   useEffect(() => {
     // Defer to a macrotask so state updates never happen synchronously in the effect body
@@ -175,7 +208,7 @@ export default function GitHubActivity({ index = "05" }) {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-indigo/[0.015] to-transparent pointer-events-none" />
       <div className="container-x">
         {/* v26: joined the v24 SectionHeader system (05 — GitHub Activity);
-            the @shabii804 chip stays, aligned with the header's baseline */}
+            the @username chip stays, aligned with the header's baseline */}
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <SectionHeader
             index={index}
@@ -193,7 +226,7 @@ export default function GitHubActivity({ index = "05" }) {
             className="btn-ghost px-4 py-2.5 rounded-xl font-mono text-xs flex items-center gap-2 mb-1"
           >
             <GithubIcon width={14} height={14} />
-            @shabii804
+            @{ghUser}
           </a>
         </div>
 
@@ -206,7 +239,9 @@ export default function GitHubActivity({ index = "05" }) {
           ].map((tile, i) => (
             <div key={tile.label} className="animate-on-scroll card-border-glow rounded-2xl p-5 sm:p-6 bg-bg-card text-center" style={{ transitionDelay: `${0.1 + 0.06 * i}s` }}>
               {state.status === "ok" && state.stats ? (
-                <div className="font-display font-bold text-3xl sm:text-4xl text-gradient-indigo">{state.stats[tile.key]}</div>
+                <div className="font-display font-bold text-3xl sm:text-4xl text-gradient-indigo">
+                  <CountUp value={state.stats[tile.key] || 0} />
+                </div>
               ) : state.status === "loading" ? (
                 <div className="h-9 sm:h-10 w-16 mx-auto rounded-lg bg-bg-hover animate-pulse" />
               ) : (
@@ -258,7 +293,7 @@ export default function GitHubActivity({ index = "05" }) {
                 {groupEvents(state.events).map((g, i) => (
                   <li key={`${g.repo}-${i}`}>
                     <a
-                      href={eventLink(g.latest)}
+                      href={eventLink(g.latest, ghUser)}
                       target="_blank"
                       rel="noreferrer"
                       className="group flex items-start gap-3 px-3 py-2.5 -mx-3 rounded-xl hover:bg-bg-hover/60 transition-colors"
@@ -281,7 +316,7 @@ export default function GitHubActivity({ index = "05" }) {
             ) : (
               <p className="font-body text-sm text-text-muted">
                 Live activity feed is temporarily unavailable (GitHub API rate limit from this network).
-                Recent work is always visible on <a href={personal.github} target="_blank" rel="noreferrer" className="text-accent-indigo underline">github.com/shabii804</a>.
+                Recent work is always visible on <a href={personal.github} target="_blank" rel="noreferrer" className="text-accent-indigo underline">github.com/{ghUser}</a>.
               </p>
             )}
           </div>

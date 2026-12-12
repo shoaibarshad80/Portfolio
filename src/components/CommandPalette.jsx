@@ -90,7 +90,7 @@ export default function CommandPalette() {
     { group: "Actions", label: "Open the terminal", hint: "whoami · skills · projects", icon: "▸", to: "/about" },
     { group: "Actions", label: "Download CV", hint: "resume.pdf", icon: "↓", href: personal.resumePdf },
     { group: "Actions", label: "Copy email address", hint: copied ? "Copied ✓" : personal.email, icon: "⧉", copy: true },
-    { group: "Links", label: "Open GitHub", hint: "github.com/shabii804", icon: "↗", href: personal.github },
+    { group: "Links", label: "Open GitHub", hint: personal.github.replace(/^https?:\/\//, "").replace(/\/$/, ""), icon: "↗", href: personal.github },
     { group: "Links", label: "Open LinkedIn", hint: "in/shoaib-arshad", icon: "↗", href: personal.linkedin },
     { group: "Links", label: "WhatsApp", hint: personal.phone, icon: "↗", href: `https://wa.me/${(personal.phone || "").replace(/\D/g, "")}` },
   ];
