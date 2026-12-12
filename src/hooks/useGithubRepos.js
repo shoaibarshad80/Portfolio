@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import { GH_USER, SEED_REPOS, ghUsernameFromUrl } from "../data/githubRepos";
 import { usePortfolio } from "./usePortfolio";
+import { ghProxyUrl, ghNetBlocked, ghNetNoteFailure, ghNetClearFailure } from "../data/ghProxy";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   useGithubRepos (v32) — the /projects GitHub archive's data source.
+   useGithubRepos (v39) — the /projects GitHub archive's data source.
 
    Layered like the GitHubActivity feed:
      1. fresh localStorage cache (30 min) → instant paint
-     2. live fetch from the public GitHub API (no token, 60 req/h per IP)
-     3. stale cache → any-age last-known data
-     4. baked SEED_REPOS → the archive is NEVER empty (first visit + rate
-        limited + offline all still render the full catalog)
+     2. live fetch through the site's edge-cached /api/gh proxy (never the
+        raw api.github.com — direct calls were the 403 "error loop" on
+        rate-limited visitor IPs)
+     3. session backoff after any failure (10 min) + stale cache → any-age
+        last-known data
+     4. baked SEED_REPOS → the archive is NEVER empty (first visit + offline
+        + failed network all still render the full catalog)
 
    Returns RAW API-shaped repos — consumers map them through
    mapGithubRepos() so the card shape stays in one place.
@@ -46,15 +50,33 @@ export function useGithubRepos() {
         /* corrupt cache → fall through to the live fetch */
       }
 
-      // 2) background refresh from the public API
+      // 2) session backoff — a recent network failure means the whole GitHub
+      // path is down; don't re-spam it on every mount.
+      if (ghNetBlocked()) {
+        const stale = (() => {
+          try {
+            return JSON.parse(localStorage.getItem(cacheKey) || "null");
+          } catch {
+            return null;
+          }
+        })();
+        if (stale?.repos?.length) {
+          if (!dead) setState({ status: "ok", stale: true, repos: stale.repos, syncedAt: stale.ts });
+          return;
+        }
+        return; // keep the baked seed — already the initial state
+      }
+
+      // 3) background refresh through the edge-cached proxy
       try {
-        const res = await fetch(`https://api.github.com/users/${ghUser}/repos?sort=pushed&per_page=100`, {
-          headers: { Accept: "application/vnd.github+json" },
+        const res = await fetch(ghProxyUrl("repos", ghUser), {
+          headers: { Accept: "application/json" },
         });
-        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        if (!res.ok) throw new Error(`GitHub proxy ${res.status}`);
         const raw = await res.json();
         if (!Array.isArray(raw) || raw.length === 0) throw new Error("empty repo list");
         if (dead) return;
+        ghNetClearFailure();
         const ts = Date.now();
         setState({ status: "ok", stale: false, repos: raw, syncedAt: ts });
         try {
@@ -63,7 +85,9 @@ export function useGithubRepos() {
           /* quota — cache is best-effort */
         }
       } catch {
-        // 3) rate-limited / offline → any-age cache, else keep the seed
+        // 4) rate-limited / offline → note the failure so nothing else in this
+        // session re-attempts for 10 min, then any-age cache, else keep the seed
+        ghNetNoteFailure();
         if (dead) return;
         try {
           const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");

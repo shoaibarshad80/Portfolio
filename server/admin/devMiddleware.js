@@ -5,6 +5,7 @@
 //
 //   /api/auth      → api/auth.js
 //   /api/content   → api/content.js
+//   /api/gh        → api/gh.js     (edge-cached GitHub proxy — kills the 403 loop)
 //   /api/messages  → api/messages.js
 //   /api/projects  → api/projects.js
 //   /api/upload    → api/upload.js  (media uploads)
@@ -24,6 +25,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import authHandler from "../../api/auth.js";
 import contentHandler from "../../api/content.js";
+import ghHandler from "../../api/gh.js";
 import messagesHandler from "../../api/messages.js";
 import projectsHandler from "../../api/projects.js";
 import statusHandler from "../../api/status.js";
@@ -61,6 +63,11 @@ const ROUTES = [
   ["POST", /^\/api\/upload\/?$/, uploadHandler],
   ["POST", /^\/api\/upload-url\/?$/, uploadUrlHandler],
   ["GET", /^\/api\/status\/?$/, statusHandler],
+  // v39 — edge-cached GitHub proxy (public site data). GET serves data; POST
+  // is registered too so the handler's own 405 fires in dev/preview (parity
+  // with the Vercel function), same recipe as supabase-check below.
+  ["GET", /^\/api\/gh\/?$/, ghHandler],
+  ["POST", /^\/api\/gh\/?$/, ghHandler],
   // supabase-check is POST-only — GET is registered so the handler's own 405
   // fires in dev/preview too (parity with the Vercel function).
   ["GET", /^\/api\/supabase-check\/?$/, supabaseCheckHandler],
