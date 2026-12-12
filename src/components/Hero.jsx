@@ -77,7 +77,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className={`${heroMediaOn ? "hero-video-active " : ""}relative min-h-[92svh] flex items-center justify-center overflow-hidden pt-24 md:pt-20 pb-10`}
+      className={`${heroMediaOn ? "hero-video-active " : ""}relative min-h-[92svh] flex items-center justify-center overflow-hidden pt-20 md:pt-20 pb-6`}
     >
       {/* v31.1 — cinematic video as the hero BACKGROUND on every viewport
           (user call: the fitted mobile stage panel was the wrong read —
@@ -97,7 +97,7 @@ export default function Hero() {
         <div className="relative z-10 container-x w-full">
           <div className={`text-left hero-gate ${ready ? "is-ready" : ""} lg:max-w-[54%]`}>
             {/* Availability badge */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/[0.12] border border-emerald-500/30 backdrop-blur-md mb-5" style={{ "--d": "0s" }}>
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/[0.12] border border-emerald-500/30 backdrop-blur-md mb-4" style={{ "--d": "0s" }}>
                 <div className="relative flex h-2 w-2">
                   <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -116,19 +116,19 @@ export default function Hero() {
               </div>
 
               {/* Name — mask reveal, word by word */}
-              <h1 className="font-display font-bold leading-[0.95] tracking-tight mb-4" style={{ "--d": "0.18s" }}>
+              <h1 className="font-display font-bold leading-[0.95] tracking-tight mb-3" style={{ "--d": "0.18s" }}>
                 <span className="name-mask name-mask-a">
-                  <span className="name-line text-[clamp(38px,5.2vw,60px)] max-md:text-[clamp(44px,12.5vw,64px)] text-text-primary">{personal.name.split(" ")[0]}</span>
+                  <span className="name-line text-[clamp(38px,5.2vw,60px)] max-md:text-[clamp(40px,11vw,64px)] text-text-primary">{personal.name.split(" ")[0]}</span>
                 </span>
                 <span className="name-mask name-mask-b">
-                  <span className="name-line text-[clamp(38px,5.2vw,60px)] max-md:text-[clamp(44px,12.5vw,64px)] text-shimmer">
+                  <span className="name-line text-[clamp(38px,5.2vw,60px)] max-md:text-[clamp(40px,11vw,64px)] text-shimmer">
                     {personal.name.split(" ").slice(1).join(" ")}.
                   </span>
                 </span>
               </h1>
 
               {/* Typewriter role line */}
-              <div className="flex items-center justify-start gap-2.5 mb-3.5 min-w-0" style={{ "--d": "0.4s" }}>
+              <div className="flex items-center justify-start gap-2.5 mb-2.5 min-w-0" style={{ "--d": "0.4s" }}>
                 <span className="font-mono text-accent-cyan/50 text-sm select-none shrink-0">▶</span>
                 <div className="font-display text-base sm:text-xl font-medium text-text-secondary min-h-[24px] sm:min-h-[28px] min-w-0 [overflow-wrap:break-word]">
                   {displayed}
@@ -142,19 +142,19 @@ export default function Hero() {
                 accent={["build", "screens."]}
                 ready={ready}
                 delay={0.35}
-                className="font-display text-lg sm:text-xl font-semibold text-text-secondary mb-4 justify-start"
+                className="font-display text-lg sm:text-xl font-semibold text-text-secondary mb-3 justify-start"
               />
 
               {/* Bio */}
               <p
-                className="font-body text-text-secondary text-[15px] sm:text-base leading-relaxed mb-7 max-w-lg [text-wrap:pretty]"
+                className="font-body text-text-secondary text-[15px] sm:text-base leading-relaxed mb-5 max-w-lg [text-wrap:pretty]"
                 style={{ "--d": "0.48s" }}
               >
                 {personal.bio}
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-wrap justify-start gap-3 mb-7" style={{ "--d": "0.56s" }}>
+              <div className="flex flex-wrap justify-start gap-3 mb-5" style={{ "--d": "0.56s" }}>
                 <button
                   ref={magneticPrimary}
                   onClick={() => navigate("/projects")}
@@ -198,8 +198,8 @@ export default function Hero() {
             </div>
 
           {/* Stats strip — glass panel so numbers stay clearly visible over any footage */}
-          <div className={`hero-gate mt-9 lg:mt-7 ${ready ? "is-ready" : ""}`} style={{ "--d": "0.7s" }}>
-            <div className="stats-panel relative z-10 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 rounded-2xl px-6 py-5 sm:px-8 sm:py-6">
+          <div className={`hero-gate mt-6 lg:mt-5 ${ready ? "is-ready" : ""}`} style={{ "--d": "0.7s" }}>
+            <div className="stats-panel relative z-10 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 rounded-2xl px-6 py-4 sm:px-8 sm:py-5">
               {[
                 { num: 4, decimals: 1, label: "CGPA", grad: "text-gradient-indigo" },
                 { num: 4, suffix: "+", label: "Production Apps", grad: "text-gradient-cyan" },
@@ -218,7 +218,7 @@ export default function Hero() {
 
           {/* Tech marquee */}
           <div
-            className={`hero-gate mt-7 marquee-mask ${ready ? "is-ready" : ""}`}
+            className={`hero-gate mt-4 md:mt-5 marquee-mask ${ready ? "is-ready" : ""}`}
             style={{ "--d": "0.8s" }}
             aria-hidden="true"
           >
