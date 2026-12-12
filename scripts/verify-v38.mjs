@@ -70,8 +70,18 @@ await a.waitForTimeout(1600);
 await a.click('nav[aria-label="Admin sections"] button:has-text("Settings")');
 await a.waitForTimeout(800);
 await a.locator('button:has-text("Test connection now")').first().click();
-await a.waitForTimeout(1800);
-const verdict = await a.locator('[role="status"]').last().textContent().catch(() => "");
+// The login toast ("Welcome back…") also carries role="status" and auto-clears
+// after 4s — wait it out so the probe verdict is the one we read.
+await a.waitForTimeout(4600);
+await a.waitForFunction(
+  () => [...document.querySelectorAll('[role="status"]')].some((el) => /needs attention|healthy/i.test(el.textContent || "")),
+  { timeout: 12000 }
+).catch(() => {});
+const verdict = await a.evaluate(() =>
+  [...document.querySelectorAll('[role="status"]')]
+    .map((el) => el.textContent || "")
+    .find((t) => /needs attention|healthy|supabase/i.test(t)) || ""
+);
 check("D1 probe verdict rendered in the panel", /needs attention|healthy/i.test(verdict || ""), (verdict || "").trim().slice(0, 60));
 check("D2 verdict carries actionable guidance (not a generic error)", !(verdict || "").includes("Request failed"), (verdict || "").trim().slice(0, 60));
 await a.close();
