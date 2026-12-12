@@ -26,6 +26,7 @@ from the Vercel CDN after the automatic redeploy.
 
 | Driver | When | Behavior |
 |---|---|---|
+| **Supabase CMS** | `SUPABASE_URL` + `SUPABASE_SERVICE_KEY` env set (production) — **recommended** | Content + media live in Supabase Storage; saves/uploads go **LIVE INSTANTLY** (the site fetches `/api/content` at runtime — no rebuild). Big files (≤48 MB, e.g. hero videos) upload browser→Supabase via signed URLs. With `GITHUB_TOKEN` also set, content is best-effort mirrored to the repo so rebuilds bundle fresh data. See `docs/SUPABASE_SETUP.md`. |
 | **Browser bridge** | Token pasted in `/admin → Settings → Connect GitHub` | Saves and uploads commit **straight from the browser** via the GitHub Contents API (token lives only in that browser's localStorage). Works on production with zero server setup and lifts the upload cap from 3 MB to **25 MB**. |
 | **GitHub CMS** | `GITHUB_TOKEN` env set (production) | Commits to the repo (`src/data/content.json` + regenerated `portfolio.js`) → Vercel redeploys → live in ~1 min. Message inbox commits use `[skip ci]` (no deploy). |
 | **Local file** | No `GITHUB_TOKEN` (sandbox/dev) | Writes the same files on disk → Vite HMR picks changes up instantly. Inbox lives in `data/messages.json` (gitignored). |
@@ -45,6 +46,8 @@ that's the safe default. Connect the bridge in Settings (instant) or set the env
 | Variable | Required | Purpose |
 |---|---|---|
 | `ADMIN_PASSWORD` | **yes (prod)** | Admin login password. Default while unset: `shoaib-admin-2026` (public in source — change it!) |
+| `SUPABASE_URL` | instant CMS | Supabase project URL — enables the recommended Supabase driver (instant saves, 48 MB uploads). See `docs/SUPABASE_SETUP.md`. |
+| `SUPABASE_SERVICE_KEY` | instant CMS | Supabase **service_role** key — server only, never in the browser. |
 | `GITHUB_TOKEN` | for persistence | GitHub **fine-grained PAT** with *Contents: Read and write* on the repo |
 | `GITHUB_REPO` | no | Defaults to `shoaibarshad80/Portfolio` |
 | `GITHUB_BRANCH` | no | Defaults to `main` |
@@ -59,7 +62,8 @@ Auth header for `admin` endpoints: `Authorization: Bearer <token from /api/auth>
 |---|---|---|---|
 | `POST` | `/api/auth` | public | `{ password }` → `{ ok, token, expiresInMs }`. Rate limited 5/min/IP. |
 | `GET` | `/api/content` | public | Full portfolio content JSON. |
-| `PUT` | `/api/content` | admin | `{ content: { personal?, media?, settings?, skills?, projects?, experience?, journey? } }` — merges provided sections (`personal`, `media.heroBackground` and `settings` deep-merge per field), bumps `meta.updatedAt`. |
+| `PUT` | `/api/content` | admin | `{ content: { personal?, media?, settings?, skills?, projects?, experience?, journey?, services?, certificates? } }` — merges provided sections (`personal`, `media.heroBackground` and `settings` deep-merge per field), bumps `meta.updatedAt`. |
+| `POST` | `/api/supabase-check` | admin | End-to-end Supabase probe: bucket present (auto-created if missing) + content round-trip + latency. |
 | `POST` | `/api/upload` | admin | `{ name, data }` (base64, ≤3 MB; images / mp4 / webm / pdf…) → `{ path: "/uploads/<file>" }` — plugs straight into the hero background or any URL field. Rate limited 12/10min/IP. |
 | `GET` | `/api/projects` | public | Projects array. |
 | `POST` | `/api/projects` | admin | `{ project }` → adds (id auto-generated). |

@@ -27,6 +27,7 @@ import contentHandler from "../../api/content.js";
 import messagesHandler from "../../api/messages.js";
 import projectsHandler from "../../api/projects.js";
 import statusHandler from "../../api/status.js";
+import supabaseCheckHandler from "../../api/supabase-check.js";
 import uploadHandler, { mimeForUpload } from "../../api/upload.js";
 import uploadUrlHandler from "../../api/upload-url.js";
 import { optionsEcho, readRawBody, safeParse } from "./http.js";
@@ -60,6 +61,10 @@ const ROUTES = [
   ["POST", /^\/api\/upload\/?$/, uploadHandler],
   ["POST", /^\/api\/upload-url\/?$/, uploadUrlHandler],
   ["GET", /^\/api\/status\/?$/, statusHandler],
+  // supabase-check is POST-only — GET is registered so the handler's own 405
+  // fires in dev/preview too (parity with the Vercel function).
+  ["GET", /^\/api\/supabase-check\/?$/, supabaseCheckHandler],
+  ["POST", /^\/api\/supabase-check\/?$/, supabaseCheckHandler],
   ["POST", /^\/api\/chat\/?$/, "chat"],
 ];
 
