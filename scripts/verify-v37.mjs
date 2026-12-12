@@ -62,15 +62,17 @@ const ctxM = await browser.newContext({
   });
   check("B1 GitHub chip shows @shoaibarshad80", chip === "@shoaibarshad80", JSON.stringify(chip));
 
-  // B2 — the live API fetch targets the renamed account (resource entries log
-  // every fetch attempt, even rate-limited ones)
+  // B2 — the live GitHub fetch targets the renamed account. v39: browsers no
+  // longer call api.github.com directly (that was the 403 error loop); they
+  // call the site's edge-cached /api/gh proxy, which carries the account as
+  // user=shoaibarshad80. Accept both shapes.
   await page.waitForTimeout(800);
   const ghFetches = await page.evaluate(() =>
     performance.getEntriesByType("resource")
       .map((r) => r.name)
-      .filter((n) => n.includes("api.github.com/users/"))
+      .filter((n) => n.includes("api.github.com/users/") || /\/api\/gh\?res=/.test(n))
   );
-  check("B2 API fetches use shoaibarshad80", ghFetches.length > 0 && ghFetches.every((n) => n.includes("users/shoaibarshad80")), ghFetches.slice(0, 3).join(" | "));
+  check("B2 API fetches use shoaibarshad80", ghFetches.length > 0 && ghFetches.every((n) => n.includes("shoaibarshad80")), ghFetches.slice(0, 3).join(" | "));
 
   // B3 — footer wordmark + live Islamabad clock
   const wordmark = page.locator('[data-testid="footer-wordmark"]');

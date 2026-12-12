@@ -14,13 +14,18 @@ function GithubIcon(props) {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   GitHub Activity — live public-API data (no token, no key):
+   GitHub Activity — live public data via the site's own edge-cached proxy:
      · profile stats (repos, followers)
      · language distribution across repos
      · recent public events feed
    Cached in localStorage for 30 minutes; graceful static fallback when the
-   API is rate-limited or offline.
+   network is down. v39 — direct api.github.com calls are GONE (they were the
+   "error loop": 403 rate-limit spam on rate-limited visitor IPs); everything
+   goes through /api/gh (s-maxage=600, one upstream call per 10 min site-wide)
+   with a 10-minute session backoff after any failure.
    ──────────────────────────────────────────────────────────────────────────── */
+
+import { ghProxyUrl, ghNetBlocked, ghNetNoteFailure, ghNetClearFailure } from "../data/ghProxy";
 
 // v37 — the username is admin-editable: derived from personal.github
 // (/admin → Content → GitHub URL) with a hard fallback. Cache keys are
@@ -114,9 +119,9 @@ function CountUp({ value, duration = 900 }) {
   return <>{display}</>;
 }
 
-async function fetchJSON(url) {
-  const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
-  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+async function fetchJSON(resource, ghUser) {
+  const res = await fetch(ghProxyUrl(resource, ghUser), { headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`GitHub proxy ${res.status} (${resource})`);
   return res.json();
 }
 
@@ -139,13 +144,29 @@ export default function GitHubActivity({ index = "05" }) {
       }
     } catch { /* ignore corrupt cache */ }
 
-    // 2) live fetch
+    // 2) session backoff — a recent failure means the network path is down;
+    //    don't re-spam it on every mount (the stale/seed fallback below keeps
+    //    the tiles populated). This is what stopped the 403 "error loop".
+    if (ghNetBlocked()) {
+      try {
+        const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        if (stale?.data) {
+          setState({ status: "ok", stale: true, ...stale.data });
+          return;
+        }
+      } catch { /* ignore corrupt cache */ }
+      setState({ status: "error", stats: null, languages: null, events: null });
+      return;
+    }
+
+    // 3) live fetch through the edge-cached proxy
     try {
       const [profile, repos, events] = await Promise.all([
-        fetchJSON(`https://api.github.com/users/${ghUser}`),
-        fetchJSON(`https://api.github.com/users/${ghUser}/repos?sort=pushed&per_page=100`),
-        fetchJSON(`https://api.github.com/users/${ghUser}/events/public?per_page=30`),
+        fetchJSON("user", ghUser),
+        fetchJSON("repos", ghUser),
+        fetchJSON("events", ghUser),
       ]);
+      ghNetClearFailure();
 
       const stars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
       const langCount = {};
@@ -174,9 +195,11 @@ export default function GitHubActivity({ index = "05" }) {
       setState({ status: "ok", ...data });
       try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch { /* quota */ }
     } catch {
-      // 3) Live fetch failed (offline / rate-limited) → serve last-known data of
-      //    ANY age rather than blank tiles; only show the error state if we have
-      //    never successfully loaded.
+      // 4) proxy failed (offline / static host / cold 502) → remember the
+      //    failure so no other section retries this session, then serve
+      //    last-known data of ANY age rather than blank tiles; only show the
+      //    error state if we have never successfully loaded.
+      ghNetNoteFailure();
       try {
         const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
         if (stale?.data) {
@@ -217,7 +240,7 @@ export default function GitHubActivity({ index = "05" }) {
             label="GitHub Activity"
             title="In motion, live."
             accent={["live."]}
-            subtitle="Straight from the GitHub API — what I'm building and shipping right now."
+            subtitle="Live from GitHub via an edge-cached sync — what I'm building and shipping right now."
           />
           <a
             href={personal.github}
@@ -279,8 +302,7 @@ export default function GitHubActivity({ index = "05" }) {
               </div>
             ) : (
               <p className="font-body text-sm text-text-muted">
-                Language breakdown unavailable right now — the GitHub API is rate-limiting this browser.
-                Everything is on <a href={personal.github} target="_blank" rel="noreferrer" className="text-accent-indigo underline">the profile</a>.
+                Live GitHub sync is unreachable right now (offline or a cold cache). Everything is on <a href={personal.github} target="_blank" rel="noreferrer" className="text-accent-indigo underline">the profile</a>.
               </p>
             )}
           </div>

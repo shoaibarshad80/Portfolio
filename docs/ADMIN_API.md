@@ -62,6 +62,7 @@ Auth header for `admin` endpoints: `Authorization: Bearer <token from /api/auth>
 |---|---|---|---|
 | `POST` | `/api/auth` | public | `{ password }` → `{ ok, token, expiresInMs }`. Rate limited 5/min/IP. |
 | `GET` | `/api/content` | public | Full portfolio content JSON. |
+| `GET` | `/api/gh?res=user&#124;repos&#124;events&user=<name>` | public | Edge-cached GitHub proxy — the public site's only GitHub path. `Cache-Control: s-maxage=600, stale-while-revalidate=3600` (≈ one upstream call per 10 min site-wide), per-lambda memory cache, stale-serving on upstream failure (`x-gh-stale: 1`). Kills the 403 rate-limit error loop browsers used to hit calling api.github.com directly. Optional `GITHUB_TOKEN` env authenticates upstream (5,000 req/h). |
 | `PUT` | `/api/content` | admin | `{ content: { personal?, media?, settings?, skills?, projects?, experience?, journey?, services?, certificates? } }` — merges provided sections (`personal`, `media.heroBackground` and `settings` deep-merge per field), bumps `meta.updatedAt`. |
 | `POST` | `/api/supabase-check` | admin | End-to-end Supabase probe: bucket present (auto-created if missing) + content round-trip + latency. |
 | `POST` | `/api/upload` | admin | `{ name, data }` (base64, ≤3 MB; images / mp4 / webm / pdf…) → `{ path: "/uploads/<file>" }` — plugs straight into the hero background or any URL field. Rate limited 12/10min/IP. |

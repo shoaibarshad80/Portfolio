@@ -23,6 +23,7 @@ import { clearAllLocalData, localModeOn, setLocalMode } from "../localStore.js";
 const API_REFERENCE = [
   ["POST", "/api/auth", "public", "Login with the admin password → bearer token (7 days)."],
   ["GET", "/api/content", "public", "Full portfolio content (same data the site is built from)."],
+  ["GET", "/api/gh", "public", "Edge-cached GitHub proxy (user/repos/events, s-maxage 600) — the public site's only GitHub path; no visitor ever calls api.github.com."],
   ["PUT", "/api/content", "admin", "Merge sections: personal / media / settings / skills / projects / experience / journey / services / certificates."],
   ["POST", "/api/supabase-check", "admin", "End-to-end Supabase health probe — bucket + content round-trip + latency."],
   ["POST", "/api/upload", "admin", "Upload media (base64, ≤3 MB) → /uploads/<file> or Supabase CDN (instant)."],
