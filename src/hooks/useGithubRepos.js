@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { GH_USER, SEED_REPOS } from "../data/githubRepos";
+import { GH_USER, SEED_REPOS, ghUsernameFromUrl } from "../data/githubRepos";
+import { usePortfolio } from "./usePortfolio";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    useGithubRepos (v32) — the /projects GitHub archive's data source.
@@ -15,10 +16,14 @@ import { GH_USER, SEED_REPOS } from "../data/githubRepos";
    mapGithubRepos() so the card shape stays in one place.
    ──────────────────────────────────────────────────────────────────────────── */
 
-const CACHE_KEY = "gh-repos-cache-v1";
 const CACHE_TTL = 30 * 60 * 1000; // 30 min
 
 export function useGithubRepos() {
+  // v37 — username is admin-editable (derived from personal.github); per-user
+  // cache keys so re-pointing the site never serves the old account's cache.
+  const { personal } = usePortfolio();
+  const ghUser = ghUsernameFromUrl(personal?.github, GH_USER);
+  const cacheKey = `gh-repos-cache-v2:${ghUser}`;
   const [state, setState] = useState(() => ({
     status: "seed", // seed | ok
     stale: false,
@@ -32,7 +37,7 @@ export function useGithubRepos() {
     const load = async () => {
       // 1) fresh cache wins — no network at all
       try {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
         if (cached && Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.repos)) {
           if (!dead) setState({ status: "ok", stale: false, repos: cached.repos, syncedAt: cached.ts });
           return;
@@ -43,7 +48,7 @@ export function useGithubRepos() {
 
       // 2) background refresh from the public API
       try {
-        const res = await fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=100`, {
+        const res = await fetch(`https://api.github.com/users/${ghUser}/repos?sort=pushed&per_page=100`, {
           headers: { Accept: "application/vnd.github+json" },
         });
         if (!res.ok) throw new Error(`GitHub API ${res.status}`);
@@ -53,7 +58,7 @@ export function useGithubRepos() {
         const ts = Date.now();
         setState({ status: "ok", stale: false, repos: raw, syncedAt: ts });
         try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts, repos: raw }));
+          localStorage.setItem(cacheKey, JSON.stringify({ ts, repos: raw }));
         } catch {
           /* quota — cache is best-effort */
         }
@@ -61,7 +66,7 @@ export function useGithubRepos() {
         // 3) rate-limited / offline → any-age cache, else keep the seed
         if (dead) return;
         try {
-          const stale = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+          const stale = JSON.parse(localStorage.getItem(cacheKey) || "null");
           if (stale?.repos?.length) {
             setState({ status: "ok", stale: true, repos: stale.repos, syncedAt: stale.ts });
           }
@@ -78,7 +83,7 @@ export function useGithubRepos() {
       dead = true;
       clearTimeout(t);
     };
-  }, []);
+  }, [cacheKey, ghUser]);
 
   return state;
 }

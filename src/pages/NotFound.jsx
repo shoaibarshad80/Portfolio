@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
 import { usePortfolio } from "../hooks/usePortfolio";
 
+/* v37 — the void is no longer static: three shooting stars ride the existing
+   .shooting-star keyframes (idle 90% of the time, then streak). Pure CSS,
+   zero JS cost, dimmed on small screens by the 640px media query. */
+const STARS = [
+  { top: "16%", left: "74%", delay: "1.4s", dur: "9.5s" },
+  { top: "32%", left: "58%", delay: "5.6s", dur: "12s" },
+  { top: "10%", left: "90%", delay: "9.2s", dur: "10.5s" },
+];
+
 export default function NotFound() {
   const { personal } = usePortfolio();
 
@@ -11,6 +20,16 @@ export default function NotFound() {
       <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full opacity-[0.05] blur-[120px] bg-accent-indigo pointer-events-none bg-blob-indigo" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full opacity-[0.04] blur-[100px] bg-accent-cyan pointer-events-none bg-blob-cyan" />
       <div className="absolute inset-0 grid-bg z-0" />
+      {/* v37 starfield — occasional shooting stars behind the content */}
+      <div className="shooting-stars" aria-hidden="true">
+        {STARS.map((s, i) => (
+          <span
+            key={i}
+            className="shooting-star"
+            style={{ top: s.top, left: s.left, "--delay": s.delay, "--dur": s.dur }}
+          />
+        ))}
+      </div>
 
       <div className="relative z-10 text-center px-6 max-w-xl mx-auto">
         <div className="font-mono text-xs uppercase tracking-[0.3em] text-accent-indigo/70 mb-4">

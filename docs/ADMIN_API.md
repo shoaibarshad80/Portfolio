@@ -46,7 +46,7 @@ that's the safe default. Connect the bridge in Settings (instant) or set the env
 |---|---|---|
 | `ADMIN_PASSWORD` | **yes (prod)** | Admin login password. Default while unset: `shoaib-admin-2026` (public in source — change it!) |
 | `GITHUB_TOKEN` | for persistence | GitHub **fine-grained PAT** with *Contents: Read and write* on the repo |
-| `GITHUB_REPO` | no | Defaults to `shabii804/Portfolio` |
+| `GITHUB_REPO` | no | Defaults to `shoaibarshad80/Portfolio` |
 | `GITHUB_BRANCH` | no | Defaults to `main` |
 | `ADMIN_SECRET` | no | HMAC secret for tokens; defaults to a value derived from the password (rotating the password invalidates all tokens) |
 | `GLM_API_KEY` | no | Chatbot provider key (Pollinations fallback works keyless) |

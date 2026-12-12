@@ -197,7 +197,7 @@ I specialize in building full-stack web applications with React, Node.js, and Fi
 📧 **Email:** shoaib.arshad.se@gmail.com
 📱 **Phone/WhatsApp:** +92 3086519867
 💼 **LinkedIn:** [linkedin.com/in/shoaib-arshad](https://linkedin.com/in/shoaib-arshad)
-💻 **GitHub:** [github.com/shabii804/](https://github.com/shabii804/)
+💻 **GitHub:** [github.com/shoaibarshad80/](https://github.com/shoaibarshad80/)
 
 Feel free to send a message on WhatsApp or email for job opportunities, internships, or collaborations!`,
     },

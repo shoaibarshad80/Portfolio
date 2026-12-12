@@ -18,7 +18,7 @@ export const content = {
     "email": "shoaib.arshad.se@gmail.com",
     "phone": "03086519867",
     "linkedin": "https://linkedin.com/in/shoaib-arshad",
-    "github": "https://github.com/shabii804/",
+    "github": "https://github.com/shoaibarshad80/",
     "slack": "https://slack.com/",
     "location": "Islamabad, Pakistan",
     "available": true,
@@ -235,7 +235,7 @@ export const content = {
         "Recharts"
       ],
       "live": "https://spend-smart-expense-manager.vercel.app/",
-      "github": "https://github.com/shabii804/SpendSmart",
+      "github": "https://github.com/shoaibarshad80/Spend-Smart",
       "accentHex": "#22d3ee",
       "badge": "Full Stack",
       "date": "Jan 2023",
@@ -295,7 +295,7 @@ export const content = {
         "Context API"
       ],
       "live": null,
-      "github": "https://github.com/shabii804/E-Shop",
+      "github": "https://github.com/shoaibarshad80/E-Shop-Website",
       "accentHex": "#a5b4fc",
       "badge": "Frontend",
       "date": "Jan 2023",
@@ -361,7 +361,7 @@ export const content = {
         "MSSQL"
       ],
       "live": null,
-      "github": "https://github.com/shabii804/School-Mangment-System-Mini-FYP-",
+      "github": "https://github.com/shoaibarshad80/School-Mangment-System-Mini-FYP-",
       "accentHex": "#67e8f9",
       "badge": "Active Deployment",
       "date": "Jan 2022",
@@ -442,11 +442,12 @@ export const content = {
     }
   ],
   "meta": {
-    "updatedAt": "2026-10-18T10:12:56.070Z",
+    "updatedAt": "2026-12-12T11:13:15.769Z",
     "note": "Canonical portfolio content — managed via the Admin panel (/admin → PUT /api/content).",
     "updatedSections": [
       "certificates"
-    ]
+    ],
+    "sourceRevision": "v37-github-sync"
   },
   "media": {
     "heroBackground": {

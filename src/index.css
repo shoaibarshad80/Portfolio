@@ -622,6 +622,81 @@ input::placeholder, textarea::placeholder { color: rgb(var(--text-muted)); }
   transform-origin: bottom left;
 }
 
+/* ─── v37 footer — kinetic wordmark ────────────────────────────────────────
+   Giant footer name with a specular gradient sweep: idle = dim outline-ish
+   fill; hover = a bright indigo→cyan band sweeps across the letters. Pure
+   background-position (compositor-friendly), disabled under reduced motion. */
+.footer-wordmark {
+  background-image: linear-gradient(
+    100deg,
+    rgba(165, 180, 252, 0.13) 0%,
+    rgba(165, 180, 252, 0.13) 36%,
+    rgba(129, 140, 248, 0.85) 46%,
+    rgba(34, 211, 238, 0.8) 50%,
+    rgba(129, 140, 248, 0.85) 54%,
+    rgba(165, 180, 252, 0.13) 64%,
+    rgba(165, 180, 252, 0.13) 100%
+  );
+  background-size: 240% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footer-wordmark:hover,
+.footer-wordmark:focus-visible {
+  background-position: 92% 0;
+}
+[data-theme="light"] .footer-wordmark {
+  background-image: linear-gradient(
+    100deg,
+    rgba(79, 70, 229, 0.14) 0%,
+    rgba(79, 70, 229, 0.14) 36%,
+    rgba(79, 70, 229, 0.85) 46%,
+    rgba(8, 145, 178, 0.8) 50%,
+    rgba(79, 70, 229, 0.85) 54%,
+    rgba(79, 70, 229, 0.14) 64%,
+    rgba(79, 70, 229, 0.14) 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark {
+    transition: none;
+    background-position: 50% 0;
+  }
+}
+
+/* ─── v37 certificates — specular shine sweep across the scan frame ─────── */
+.cert-shine::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 46%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.06) 72%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-14deg);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+.group:hover .cert-shine::after {
+  transform: translate3d(340%, 0, 0) skewX(-14deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-shine::after {
+    display: none;
+  }
+}
+
 /* ─── Hero photo composition ─────────────────────────────────────────────── */
 .photo-glow-ring {
   position: absolute;

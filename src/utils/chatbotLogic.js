@@ -278,7 +278,7 @@ export function getChatbotResponse(userMessage) {
   }
 
   if (messageLower.includes("github")) {
-    return `Check out Shoaib's repositories on GitHub: [github.com/shabii804](${portfolioKnowledge.contact.github})`;
+    return `Check out Shoaib's repositories on GitHub: [github.com/shoaibarshad80](${portfolioKnowledge.contact.github})`;
   }
 
   if (messageLower.includes("location") || messageLower.includes("where") || messageLower.includes("live")) {
