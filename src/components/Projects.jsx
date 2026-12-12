@@ -11,7 +11,9 @@ import { EASE_OUT } from "./motion/ease";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Bento project cards — real screenshots where they exist (Farooq Agencies,
-   SpendSmart, School Management System), crafted art panels otherwise.
+   SpendSmart, School Management System, E-Shop + the GitHub archive's
+   REPO_SHOTS map), crafted art panels otherwise. Every featured case study
+   now ships real imagery extracted from the repos / live deployments.
    Subtle pointer tilt on fine pointers only. Case-study modal unchanged.
    ──────────────────────────────────────────────────────────────────────────── */
 

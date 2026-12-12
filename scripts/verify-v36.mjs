@@ -74,7 +74,10 @@ const ctxM = await browser.newContext({
     const img = [...document.querySelectorAll("img[src*='sms-']")][0];
     return img ? { w: img.naturalWidth, h: img.naturalHeight } : null;
   });
-  check("B6 SMS screenshot cropped to 534px (taskbar gone)", !!sms && sms.w === 1024 && sms.h === 534, JSON.stringify(sms));
+  // v40: the SMS shots are the clean in-repo dashboard captures (1280px wide,
+  // re-processed) — the Windows-taskbar capture is retired entirely. The
+  // intent ("taskbar gone") now holds by replacement, not by cropping.
+  check("B6 SMS screenshot is the clean dashboard capture (taskbar capture retired)", !!sms && sms.w === 1280 && sms.w > sms.h, JSON.stringify(sms));
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(600);
   await page.close();
@@ -153,16 +156,20 @@ const ctxM = await browser.newContext({
   await page.close();
 }
 
-// B7 — E-Shop art panel brightness (desktop, screenshot -> external PIL check)
+// B7 — E-Shop media (desktop). v40: E-Shop carries REAL screenshots now
+// (storefront captured from the locally-run repo), so the .eshop-mock art
+// panel only renders when an admin clears the screenshots — the card must
+// show a real <img> instead. Screenshots feed the v36 evidence collage.
 {
   const page = await ctxD.newPage();
   await page.goto(BASE + "/projects", { waitUntil: "domcontentloaded" });
-  await page.waitForSelector(".eshop-mock", { timeout: 30000 });
+  await page.waitForSelector('.bento-visual img[src*="eshop-"]', { timeout: 30000 });
   await page.waitForTimeout(1500);
-  const art = page.locator(".eshop-mock").first();
-  await art.scrollIntoViewIfNeeded();
+  const eshopReal = page.locator('.bento-visual img[src*="eshop-"]').first();
+  await eshopReal.scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
-  await page.locator(".bento-art").first().screenshot({ path: "scripts/shots-v36/v36-d-eshop-art.png" });
+  check("B7 E-Shop card renders real screenshot (art mock retired)", await eshopReal.evaluate((el) => el.complete && el.naturalWidth > 0), await eshopReal.evaluate((el) => el.getAttribute("src")));
+  await eshopReal.locator("xpath=..").screenshot({ path: "scripts/shots-v36/v36-d-eshop-art.png" });
   await page.locator(".bento-visual").nth(0).screenshot({ path: "scripts/shots-v36/v36-d-sms-media.png" });
   await page.screenshot({ path: "scripts/shots-v36/v36-d-projects.png" });
   await page.close();
