@@ -9,6 +9,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
+import { getToken } from "../api.js";
 import { Badge, Btn, Field, Panel, Spinner, TextArea, TextInput, Toggle, inputCls } from "../ui.jsx";
 import {
   clearGhConfig,
@@ -22,7 +23,8 @@ import { clearAllLocalData, localModeOn, setLocalMode } from "../localStore.js";
 const API_REFERENCE = [
   ["POST", "/api/auth", "public", "Login with the admin password → bearer token (7 days)."],
   ["GET", "/api/content", "public", "Full portfolio content (same data the site is built from)."],
-  ["PUT", "/api/content", "admin", "Merge sections: personal / media / settings / skills / projects / experience / journey."],
+  ["PUT", "/api/content", "admin", "Merge sections: personal / media / settings / skills / projects / experience / journey / services / certificates."],
+  ["POST", "/api/supabase-check", "admin", "End-to-end Supabase health probe — bucket + content round-trip + latency."],
   ["POST", "/api/upload", "admin", "Upload media (base64, ≤3 MB) → /uploads/<file> or Supabase CDN (instant)."],
   ["POST", "/api/upload-url", "admin", "Mint a signed upload URL — the browser PUTs big files (≤48 MB) straight to Supabase."],
   ["GET", "/api/messages", "admin", "List contact-form messages (newest first)."],
@@ -166,12 +168,59 @@ export function LocalTestModePanel({ onModeChanged }) {
 export function SupabasePanel({ status }) {
   const env = status?.env || {};
   const configured = env.SUPABASE_URL && env.SUPABASE_SERVICE_KEY;
+  const [testing, setTesting] = useState(false);
+  const [result, setResult] = useState(null); // { ok, message, latencyMs, … }
+
+  const runCheck = async () => {
+    setTesting(true);
+    setResult(null);
+    try {
+      // Raw fetch (not api()): the probe reports ok:false as a VALID outcome
+      // ("configured but unhealthy" / "not configured yet") — the shared
+      // client would throw on ok:false before the panel could render it.
+      const headers = { "Content-Type": "application/json" };
+      const t = getToken();
+      if (t) headers.Authorization = `Bearer ${t}`;
+      const res = await fetch("/api/supabase-check", { method: "POST", headers });
+      const body = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        setResult({ ok: false, message: "Unauthorized — please log in again." });
+      } else {
+        setResult(body);
+      }
+    } catch (err) {
+      setResult({ ok: false, message: err.message || "Check failed." });
+    } finally {
+      setTesting(false);
+    }
+  };
+
   return (
     <Panel
       title="Supabase — instant CMS (recommended)"
       desc="Stores content + media in your Supabase project. Saves and uploads go LIVE INSTANTLY — no rebuild, no redeploy."
       actions={<Badge tone={configured ? "green" : "amber"}>{configured ? `● connected${status?.supabaseBucket ? ` · ${status.supabaseBucket}` : ""}` : "not configured"}</Badge>}
     >
+      <div className="flex items-center gap-3 mb-5">
+        <Btn onClick={runCheck} disabled={testing}>
+          {testing ? <><Spinner className="!w-3.5 !h-3.5" /> Testing…</> : "Test connection now"}
+        </Btn>
+        <span className="font-mono text-[10px] text-text-muted">Runs a bucket + content round-trip against the live deployment.</span>
+      </div>
+      {result && (
+        <div
+          role="status"
+          className={`rounded-xl border p-3.5 mb-5 font-mono text-[11px] leading-relaxed ${
+            result.ok ? "border-emerald-500/40 bg-emerald-500/[0.07] text-emerald-300" : "border-amber-500/40 bg-amber-500/[0.07] text-amber-300"
+          }`}
+        >
+          <span className="uppercase tracking-widest text-[9px] block mb-1">{result.ok ? "● healthy" : "○ needs attention"}</span>
+          {result.message}
+          {result.ok && typeof result.latencyMs === "number" && (
+            <span className="block text-text-muted mt-1">write {result.writeMs}ms · read {result.readMs}ms · total {result.latencyMs}ms</span>
+          )}
+        </div>
+      )}
       <ol className="space-y-3 list-none">
         {["1", "2", "3", "4"].map((step, i) => (
           <li key={step} className="flex gap-3">
