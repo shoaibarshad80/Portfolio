@@ -302,9 +302,16 @@ function ProjectEditor({ project, onChange, onAutoSave, notify, onDuplicate, onD
 }
 
 // ── Screenshots & pictures — upload / paste / reorder with live thumbnails ──
-// Each entry can be a repo path (/screenshots/x.webp), a Supabase CDN URL or
-// any external image URL. The Upload button routes through ../media.js, which
-// picks the best transport (Supabase signed URL → serverless → GitHub bridge).
+// Each entry can be a bare repo filename ("app.webp" → /screenshots/app.webp,
+// same resolution the public site applies), a repo path (/screenshots/x.webp,
+// /uploads/x.webp), a Supabase CDN URL or any external image URL. The Upload
+// button routes through ../media.js, which picks the best transport (Supabase
+// signed URL → serverless → GitHub bridge).
+const shotSrc = (path) =>
+  /^(https?:)?\/\//i.test(path || "") || /^(data|blob):/i.test(path || "") || (path || "").startsWith("/")
+    ? path
+    : `/screenshots/${path}`;
+
 function ScreenshotListEditor({ value, onChange, onAutoSave, notify }) {
   const [broken, setBroken] = useState({}); // path → true (thumbnail failed)
   const [busyIdx, setBusyIdx] = useState(null);
@@ -364,7 +371,7 @@ function ScreenshotListEditor({ value, onChange, onAutoSave, notify }) {
           <div className="w-14 h-11 shrink-0 rounded-lg overflow-hidden border border-border-subtle bg-black/20 flex items-center justify-center">
             {path && !broken[path] ? (
               <img
-                src={path}
+                src={shotSrc(path)}
                 alt={`screenshot ${i + 1}`}
                 className="w-full h-full object-cover"
                 loading="lazy"

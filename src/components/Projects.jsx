@@ -60,6 +60,15 @@ function useTilt() {
 }
 
 /* ── Visual header per project — consistent 16:9 (v24) ─────────────────── */
+// Screenshot source resolution (v42 — Supabase-ready): entries can be bare
+// repo filenames ("eshop-home.webp" → /screenshots/…), repo paths
+// ("/screenshots/…" or "/uploads/…"), or ABSOLUTE URLs (Supabase Storage CDN,
+// external hosts) — only bare names get the /screenshots/ prefix.
+const shotSrc = (shot) =>
+  /^(https?:)?\/\//i.test(shot || "") || /^(data|blob):/i.test(shot || "") || (shot || "").startsWith("/")
+    ? shot
+    : `/screenshots/${shot}`;
+
 function ProjectVisual({ project }) {
   const shot = project.screenshots?.[0];
   if (shot) {
@@ -74,7 +83,7 @@ function ProjectVisual({ project }) {
           </div>
         )}
         <img
-          src={`/screenshots/${shot}`}
+          src={shotSrc(shot)}
           alt={`${project.title} interface preview`}
           loading="lazy"
           decoding="async"
@@ -165,7 +174,7 @@ export function CaseStudyModal({ project, onClose }) {
             <div>
               <div className="rounded-xl overflow-hidden border border-border-subtle bg-bg-primary aspect-video">
                 <img
-                  src={`/screenshots/${screenshots[imgIdx]}`}
+                  src={shotSrc(screenshots[imgIdx])}
                   alt={`${project.title} screenshot ${imgIdx + 1}`}
                   className="w-full h-full object-cover object-top"
                   loading="lazy"
@@ -181,7 +190,7 @@ export function CaseStudyModal({ project, onClose }) {
                       aria-pressed={i === imgIdx}
                       className={`w-14 h-9 rounded-lg overflow-hidden border transition-all ${i === imgIdx ? "border-accent-indigo" : "border-border-subtle opacity-60 hover:opacity-100"}`}
                     >
-                      <img src={`/screenshots/${ss}`} alt="" className="w-full h-full object-cover" loading="lazy" />
+                      <img src={shotSrc(ss)} alt="" className="w-full h-full object-cover" loading="lazy" />
                     </button>
                   ))}
                 </div>

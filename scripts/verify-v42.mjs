@@ -261,6 +261,42 @@ try {
     check("C3 uploaded picture saved into the project instantly", /^\/uploads\/.+\.png$/.test(shot), shot);
     check("C4 uploaded file lives in public/uploads", Boolean(shot) && fs.existsSync(path.join("public", shot)));
     if (shot && !uploadedFile) uploadedFile = shot;
+
+    // ── PART D — the Supabase-CDN render path: an ABSOLUTE URL screenshot must
+    // render on the public page (the site prefixes bare names with
+    // /screenshots/ — only the shotSrc() resolution makes CDN URLs work).
+    const urlProbe = await j("/api/projects", {
+      method: "POST",
+      headers: ADMIN,
+      body: JSON.stringify({
+        project: {
+          title: "CDN URL Render Probe",
+          description: "verify-v42 — deleted after",
+          screenshots: [`${BASE}/screenshots/eshop-home.webp`], // absolute URL
+        },
+      }),
+    });
+    const urlProbeId = urlProbe.body?.projects?.[urlProbe.body.projects.length - 1]?.id;
+    if (urlProbe.status === 200 && urlProbeId) {
+      await page.goto(`${BASE}/projects`, { waitUntil: "networkidle", timeout: 45000 });
+      await page.waitForTimeout(1200);
+      // innermost element carrying the card title text + an img → that card's img
+      const cardImgSrc = (title) =>
+        page.evaluate((t) => {
+          const els = [...document.querySelectorAll("div, article")].filter((el) => el.textContent?.includes(t) && el.querySelector("img"));
+          const img = els.length ? els[els.length - 1].querySelector("img") : null;
+          return img ? { src: img.currentSrc || img.src, ok: img.complete && img.naturalWidth > 0 } : null;
+        }, title);
+      const probeImg = await cardImgSrc("CDN URL Render Probe");
+      check("D1 absolute-URL (CDN) screenshot renders on /projects", Boolean(probeImg?.ok) && probeImg.src === `${BASE}/screenshots/eshop-home.webp`, probeImg?.src);
+      // bare-name resolution still intact — E-Shop's own card image loads
+      const eshopImg = await cardImgSrc("E-Shop");
+      check("D2 bare-name screenshot still resolves to /screenshots/", Boolean(eshopImg?.ok) && /\/screenshots\/eshop-home\.webp$/.test(eshopImg?.src || ""), eshopImg?.src);
+      await j(`/api/projects?id=${urlProbeId}`, { method: "DELETE", headers: ADMIN });
+    } else {
+      skip("D1 absolute-URL (CDN) screenshot renders on /projects", "write probe failed");
+      skip("D2 bare-name screenshot still resolves to /screenshots/", "write probe failed");
+    }
   }
 } catch (err) {
   check("C0 UI flow completed without harness errors", false, String(err).slice(0, 120));
