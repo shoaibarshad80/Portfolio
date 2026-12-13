@@ -33,11 +33,30 @@ check("A6 ProjectsTab auto-saves picture uploads", /onAutoSave/.test(fs.readFile
 check("A7 AdminApp passes notify to ProjectsTab", /tab === "projects" && <ProjectsTab[^>]*notify=\{notify\}/.test(fs.readFileSync("src/admin/AdminApp.jsx", "utf8")));
 
 /* ─── PART B — runtime API (file driver) ──────────────────────────────────── */
+// Vercel's Security Checkpoint intermittently serves an HTML challenge to
+// non-browser clients — retry with a browser UA and backoff when we get HTML.
+const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 async function j(url, opts = {}) {
-  const res = await fetch(`${BASE}${url}`, opts);
-  let body = null;
-  try { body = await res.json(); } catch { /* ignore */ }
-  return { status: res.status, body };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let res;
+    try {
+      res = await fetch(`${BASE}${url}`, { ...opts, headers: { "User-Agent": UA, ...(opts.headers || {}) } });
+    } catch (err) {
+      if (attempt === 2) return { status: 0, body: null };
+      await new Promise((r) => setTimeout(r, 3000));
+      continue;
+    }
+    const text = await res.text();
+    if (text.trimStart().startsWith("<!DOCTYPE") || text.includes("Vercel Security Checkpoint")) {
+      if (attempt === 2) return { status: res.status, body: null };
+      await new Promise((r) => setTimeout(r, 4000 + attempt * 4000));
+      continue;
+    }
+    let body = null;
+    try { body = JSON.parse(text); } catch { /* non-JSON */ }
+    return { status: res.status, body };
+  }
+  return { status: 0, body: null };
 }
 const ADMIN = { "Content-Type": "application/json" };
 let token = null;
