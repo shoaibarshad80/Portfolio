@@ -299,10 +299,7 @@ export const content = {
       "accentHex": "#a5b4fc",
       "badge": "Frontend",
       "date": "Jan 2023",
-      "screenshots": [
-        "eshop-home.webp",
-        "eshop-listing.webp"
-      ],
+      "screenshots": ["eshop-home.webp", "eshop-listing.webp"],
       "featured": true,
       "pinned": false
     },
@@ -378,29 +375,6 @@ export const content = {
       ],
       "featured": true,
       "pinned": false
-    },
-    {
-      "id": "p-mxlq2nru8w3q",
-      "num": "05",
-      "title": "Supabase Readiness Probe",
-      "subtitle": "API CRUD test",
-      "tagline": "",
-      "description": "Added by verify-v42 — will be deleted.",
-      "date": "",
-      "badge": "",
-      "live": "https://example.com",
-      "github": null,
-      "accentHex": "#818cf8",
-      "stack": [
-        "Test"
-      ],
-      "features": [],
-      "details": [],
-      "impact": [],
-      "screenshots": [
-        "/uploads/probe.webp"
-      ],
-      "caseStudy": null
     }
   ],
   "experience": [
@@ -468,10 +442,10 @@ export const content = {
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-13T10:50:11.419Z",
+    "updatedAt": "2026-12-12T11:13:15.769Z",
     "note": "Canonical portfolio content — managed via the Admin panel (/admin → PUT /api/content).",
     "updatedSections": [
-      "projects"
+      "certificates"
     ],
     "sourceRevision": "v37-github-sync"
   },
