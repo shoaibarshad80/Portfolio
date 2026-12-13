@@ -4,8 +4,9 @@
 // persists the whole array via PUT /api/content { projects }.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useState } from "react";
-import { Badge, Btn, ConfirmBtn, Field, ListEditor, Panel, TextArea, TextInput } from "../ui.jsx";
+import { useRef, useState } from "react";
+import { maxUploadMb, uploadMedia } from "../media.js";
+import { Badge, Btn, ConfirmBtn, Field, ListEditor, Panel, Spinner, TextArea, TextInput } from "../ui.jsx";
 import ReposPanel from "./ReposPanel.jsx";
 
 // Module-scope helpers (pure-ish + impure-time calls live outside render)
@@ -33,7 +34,7 @@ const blank = (num) => ({
   pinned: false,
 });
 
-export default function ProjectsTab({ content, saveContent }) {
+export default function ProjectsTab({ content, saveContent, notify }) {
   // Local draft list; parent remounts (key = meta.updatedAt) after each save.
   const [projects, setProjects] = useState(() => (content?.projects || []).map((p) => ({ ...p })));
   const [editingId, setEditingId] = useState(null);
@@ -49,6 +50,17 @@ export default function ProjectsTab({ content, saveContent }) {
     } finally {
       setSaving(false);
     }
+  };
+
+  // Picture upload → wire the path into the draft → SAVE IMMEDIATELY.
+  // With Supabase connected the upload returns a live CDN URL and this save is
+  // instant — one click swaps the picture on the public site (no rebuild).
+  // (Same auto-save contract as the hero media tab: uploads never wait for a
+  // separate Save click — the #1 “it did not change” support bug.)
+  const saveProject = async (nextProject) => {
+    const next = projects.map((p) => (p.id === nextProject.id ? nextProject : p));
+    setProjects(next);
+    await saveContent({ projects: next }, "Projects");
   };
 
   const move = (i, dir) => {
@@ -141,6 +153,8 @@ export default function ProjectsTab({ content, saveContent }) {
                 <ProjectEditor
                   project={p}
                   onChange={(next) => setProjects(projects.map((x) => (x.id === p.id ? next : x)))}
+                  onAutoSave={saveProject}
+                  notify={notify}
                   onDuplicate={() => duplicate(p)}
                   onDelete={() => remove(p)}
                 />
@@ -160,7 +174,7 @@ export default function ProjectsTab({ content, saveContent }) {
   );
 }
 
-function ProjectEditor({ project, onChange, onDuplicate, onDelete }) {
+function ProjectEditor({ project, onChange, onAutoSave, notify, onDuplicate, onDelete }) {
   const p = project;
   const set = (key, value) => onChange({ ...p, [key]: value });
   const [csJson, setCsJson] = useState(() => JSON.stringify(p.caseStudy || {}, null, 2));
@@ -224,8 +238,16 @@ function ProjectEditor({ project, onChange, onDuplicate, onDelete }) {
         <Field label="Features">
           <ListEditor value={p.features || []} onChange={(v) => set("features", v)} placeholder="Authentication" addLabel="+ Add feature" />
         </Field>
-        <Field label="Screenshots" hint="Files in public/screenshots/ — e.g. farooq-home.webp">
-          <ListEditor value={p.screenshots || []} onChange={(v) => set("screenshots", v)} placeholder="screenshot.png" addLabel="+ Add screenshot" />
+        <Field
+          label="Screenshots & pictures"
+          hint={`Upload from your computer or paste any URL — with Supabase connected, uploads are LIVE instantly (up to ${maxUploadMb()} MB).`}
+        >
+          <ScreenshotListEditor
+            value={p.screenshots || []}
+            onChange={(v) => set("screenshots", v)}
+            onAutoSave={(nextScreenshots) => onAutoSave?.({ ...p, screenshots: nextScreenshots })}
+            notify={notify}
+          />
         </Field>
         <Field label="Impact bullets">
           <ListEditor value={p.impact || []} onChange={(v) => set("impact", v)} placeholder="Digitized …" addLabel="+ Add bullet" />
@@ -273,7 +295,117 @@ function ProjectEditor({ project, onChange, onDuplicate, onDelete }) {
         >
           Delete
         </ConfirmBtn>
-        <span className="font-mono text-[10px] text-text-muted">Edits apply live — persist with “Save projects” above.</span>
+        <span className="font-mono text-[10px] text-text-muted">Picture uploads save themselves — everything else persists with “Save projects” above.</span>
+      </div>
+    </div>
+  );
+}
+
+// ── Screenshots & pictures — upload / paste / reorder with live thumbnails ──
+// Each entry can be a repo path (/screenshots/x.webp), a Supabase CDN URL or
+// any external image URL. The Upload button routes through ../media.js, which
+// picks the best transport (Supabase signed URL → serverless → GitHub bridge).
+function ScreenshotListEditor({ value, onChange, onAutoSave, notify }) {
+  const [broken, setBroken] = useState({}); // path → true (thumbnail failed)
+  const [busyIdx, setBusyIdx] = useState(null);
+  const [uploadErr, setUploadErr] = useState(null);
+  const fileInput = useRef(null);
+  const pendingIdx = useRef(null);
+
+  const setAt = (i, v) => onChange(value.map((x, j) => (j === i ? v : x)));
+  const removeAt = (i) => onChange(value.filter((_, j) => j !== i));
+  const move = (i, dir) => {
+    const j = i + dir;
+    if (j < 0 || j >= value.length) return;
+    const next = [...value];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+
+  const pick = (i) => {
+    pendingIdx.current = i;
+    setUploadErr(null);
+    fileInput.current?.click();
+  };
+
+  const onFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // allow re-picking the same file
+    const i = pendingIdx.current;
+    if (!file || i === null || i >= value.length) return;
+    setBusyIdx(i);
+    setUploadErr(null);
+    try {
+      const res = await uploadMedia(file);
+      const next = value.map((x, j) => (j === i ? res.path : x));
+      onChange(next);
+      // Immediate feedback ("Uploaded to Supabase/local storage…")…
+      notify?.(res.message || "Picture uploaded", "ok");
+      // …then persist right away — the picture is live the moment the upload
+      // is, and the SAVE toast lands last so it is the final word ("Projects
+      // saved"). Toast order is load-bearing: the save toast must never be
+      // overwritten by the upload toast.
+      await onAutoSave?.(next);
+    } catch (err) {
+      setUploadErr(err?.message || "Upload failed");
+      notify?.(err?.message || "Upload failed", "err");
+    } finally {
+      setBusyIdx(null);
+      pendingIdx.current = null;
+    }
+  };
+
+  return (
+    <div className="space-y-2" data-testid="screenshot-list-editor">
+      <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={onFile} aria-hidden="true" tabIndex={-1} />
+      {value.map((path, i) => (
+        <div key={`${i}-${path}`} className="flex items-center gap-2.5 bg-bg-primary border border-border-subtle rounded-xl p-2">
+          {/* thumbnail — real preview for repo paths, CDN URLs and external links */}
+          <div className="w-14 h-11 shrink-0 rounded-lg overflow-hidden border border-border-subtle bg-black/20 flex items-center justify-center">
+            {path && !broken[path] ? (
+              <img
+                src={path}
+                alt={`screenshot ${i + 1}`}
+                className="w-full h-full object-cover"
+                loading="lazy"
+                onError={() => setBroken((b) => ({ ...b, [path]: true }))}
+              />
+            ) : (
+              <span className="font-mono text-[9px] text-text-muted px-1 text-center leading-tight">{path ? "no preview" : "empty"}</span>
+            )}
+          </div>
+          <input
+            value={path}
+            onChange={(e) => setAt(i, e.target.value)}
+            placeholder="/screenshots/app.webp or https://…supabase…/uploads/app.webp"
+            aria-label={`Screenshot ${i + 1} path or URL`}
+            className="flex-1 min-w-0 bg-transparent border border-border-mid rounded-lg px-3 py-2 font-mono text-[10px] text-text-primary focus:outline-none focus:border-accent-indigo/60"
+          />
+          <div className="flex items-center gap-1 shrink-0">
+            {busyIdx === i ? (
+              <Spinner className="!w-4 !h-4" />
+            ) : (
+              <button
+                type="button"
+                onClick={() => pick(i)}
+                className="btn-ghost px-2.5 py-1.5 rounded-lg font-mono text-[10px]"
+                title="Upload a picture from your computer"
+              >
+                Upload
+              </button>
+            )}
+            <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up" className="font-mono text-xs text-text-muted hover:text-accent-indigo disabled:opacity-30 px-1">↑</button>
+            <button type="button" onClick={() => move(i, 1)} disabled={i === value.length - 1} aria-label="Move down" className="font-mono text-xs text-text-muted hover:text-accent-indigo disabled:opacity-30 px-1">↓</button>
+            <button type="button" onClick={() => removeAt(i)} aria-label="Remove" className="font-mono text-xs text-red-400/80 hover:text-red-400 px-1">×</button>
+          </div>
+        </div>
+      ))}
+      <div className="flex items-center gap-3">
+        <Btn variant="ghost" onClick={() => onChange([...value, ""])}>+ Add screenshot</Btn>
+        {uploadErr && <span className="font-mono text-[10px] text-red-400">{uploadErr}</span>}
+        {value.some(Boolean) && !uploadErr && (
+          <span className="font-mono text-[10px] text-text-muted">First picture = the card cover.</span>
+        )}
       </div>
     </div>
   );

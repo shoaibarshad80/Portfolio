@@ -315,7 +315,7 @@ export default function AdminApp() {
             {/* key = last update → editors remount with fresh server state after each save */}
             {tab === "content" && <ContentTab key={content?.meta?.updatedAt || "init"} content={content} saveContent={saveContent} />}
             {tab === "media" && <MediaTab key={content?.meta?.updatedAt || "init"} content={content} saveContent={saveContent} notify={notify} />}
-            {tab === "projects" && <ProjectsTab key={content?.meta?.updatedAt || "init"} content={content} saveContent={saveContent} />}
+            {tab === "projects" && <ProjectsTab key={content?.meta?.updatedAt || "init"} content={content} saveContent={saveContent} notify={notify} />}
             {tab === "services" && <ServicesTab key={content?.meta?.updatedAt || "init"} content={content} saveContent={saveContent} />}
             {tab === "certificates" && <CertificatesTab key={content?.meta?.updatedAt || "init"} content={content} saveContent={saveContent} notify={notify} />}
             {tab === "skills" && <SkillsTab key={content?.meta?.updatedAt || "init"} content={content} saveContent={saveContent} />}
