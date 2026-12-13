@@ -28,7 +28,22 @@ Supabase → GitHub → local disk).
    reports bucket + content round-trip latency.
 
 That's it. The public `portfolio` Storage bucket is **created automatically**
-on first write — no SQL to run.
+on first write — no SQL to run. (Prefer to provision by hand? Run the
+idempotent [`supabase/setup.sql`](../supabase/setup.sql) in Supabase → SQL
+Editor: creates the same public 48 MB bucket + a public read policy.)
+
+## What you can do once connected
+
+Everything in the admin panel (`/admin`) becomes a live, instant CMS:
+
+| Workflow | Where | How it goes live |
+| --- | --- | --- |
+| **Change ANY project picture** | Projects → open a project → *Screenshots & pictures* → **Upload** (or paste any image URL) | Upload streams to Supabase Storage → CDN URL is saved into the project instantly — no rebuild, no "Save" click needed. First picture = the card cover. |
+| **Add a project** | Projects → **+ Add** → fill title/stack/links → **Save projects** | `PUT /api/content` → Supabase → every visitor's `/projects` shows it on next load. |
+| **Edit any project field** | Projects → edit title, description, stack, features, impact, links, case study JSON | Same instant path. |
+| **Hero video / poster / resume** | Hero & media → Upload | Signed URL streams files up to 48 MB straight to Supabase. |
+| **Certificates, skills, services, content** | their tabs → Save | Same instant path. |
+| **Contact inbox** | Messages tab | Stored in Supabase (`data/messages.json`) — server-side persistence, no browser token needed. |
 
 ## What lives in Supabase
 
