@@ -12,7 +12,7 @@
 
 import { applyCors, deepSanitize, error, getQuery, json, optionsEcho, parseBody } from "../server/admin/http.js";
 import { isAuthorized } from "../server/admin/auth.js";
-import { readContent, sendStoreError, writeContent } from "../server/admin/store.js";
+import { mapStorageError, readContent, sendStoreError, writeContent } from "../server/admin/store.js";
 
 const str = (v, max) => (typeof v === "string" ? v.slice(0, max) : typeof v === "number" ? String(v) : "");
 const strArr = (v, maxItems, maxLen) =>
@@ -53,11 +53,17 @@ function cleanProject(input) {
 }
 
 async function persist(res, projects, verb, title) {
-  const content = await readContent();
-  const next = { ...(content || {}), projects };
-  next.meta = { ...(content?.meta || {}), updatedAt: new Date().toISOString(), updatedSections: ["projects"] };
-  const result = await writeContent(next, ["projects"]);
-  return json(res, 200, { ok: true, projects, storage: result.mode, message: result.message, verb, title });
+  try {
+    const content = await readContent();
+    const next = { ...(content || {}), projects };
+    next.meta = { ...(content?.meta || {}), updatedAt: new Date().toISOString(), updatedSections: ["projects"] };
+    const result = await writeContent(next, ["projects"]);
+    return json(res, 200, { ok: true, projects, storage: result.mode, message: result.message, verb, title });
+  } catch (err) {
+    // Write failure (e.g. read-only serverless disk) → the actionable 503,
+    // same contract as /api/content — never an unhandled crash.
+    return sendStoreError(res, mapStorageError(err));
+  }
 }
 
 export default async function handler(req, res) {

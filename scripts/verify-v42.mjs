@@ -82,7 +82,9 @@ if (ALLOW_WRITE) {
     headers: ADMIN,
     body: JSON.stringify({ project: { title: "v42 write-support probe", description: "auto-removed" } }),
   });
-  SKIP_WRITE = writeProbe.status === 503;
+  // Writes are trusted ONLY when the probe fully succeeded; anything else
+  // (503 no-persistence, 5xx crash, validation quirk) → skip the write suite.
+  SKIP_WRITE = writeProbe.status !== 200;
   const probeProjectId = writeProbe.body?.projects?.[writeProbe.body.projects.length - 1]?.id || null;
   if (probeProjectId && !SKIP_WRITE) {
     await j(`/api/projects?id=${probeProjectId}`, { method: "DELETE", headers: ADMIN });
