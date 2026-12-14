@@ -9,8 +9,7 @@
                           personal.github (admin-editable via /admin → Content).
      · SEED_REPOS       — a baked snapshot of the user's public repos, fetched
                           live from the GitHub API on 2026-12-12 for account
-                          shoaibarshad80 (the account formerly known as
-                          shabii804, now renamed). Keeps the archive full when
+                          shoaibarshad80. Keeps the archive full when
                           the API is rate-limited / offline. The hook refreshes
                           it live and caches for 30 min (same recipe as
                           GitHubActivity).
@@ -44,9 +43,8 @@ export const LANG_HEX = {
   Shell: "#89e051",
 };
 
-/* Repos that are NOT projects: profile-README repos (old + new account name)
-   and any fork. */
-const NON_PROJECT_REPOS = new Set(["shoaibarshad80", "shabii804"]);
+/* Repos that are NOT projects: the profile-README repo and any fork. */
+const NON_PROJECT_REPOS = new Set(["shoaibarshad80"]);
 
 /* Hand-polished display titles for repos whose names are abbreviations or
    have casing quirks. Everything else goes through prettifyRepoName(). */
