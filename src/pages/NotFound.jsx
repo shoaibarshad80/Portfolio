@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { usePortfolio } from "../hooks/usePortfolio";
 
@@ -12,6 +13,20 @@ const STARS = [
 
 export default function NotFound() {
   const { personal } = usePortfolio();
+
+  /* v43 SEO: keep dead URLs out of the index — noindex + honest title while
+     the 404 route is active; both restored on unmount (route change). */
+  useEffect(() => {
+    document.title = "404 — Page not found | Shoaib Arshad";
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, follow";
+    document.head.appendChild(meta);
+    return () => {
+      meta.remove();
+      document.title = "Shoaib Arshad — Full Stack Developer | React, Node.js, Java, Flutter";
+    };
+  }, []);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-bg-primary text-text-primary font-body relative overflow-hidden">
