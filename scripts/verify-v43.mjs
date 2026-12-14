@@ -89,7 +89,14 @@ ok("GET /og-image.jpg → 200 image", sOg.status === 200 && sOg.ct.includes("ima
 const sFav = await get("/favicon.svg");
 ok("GET /favicon.svg → 200", sFav.status === 200);
 const sSpa = await get("/definitely-not-a-page");
-ok("preview SPA fallback serves index.html for unknown path (client 404 UX)", sSpa.status === 200 && sSpa.text.includes("Shoaib Arshad"));
+const IS_PROD = BASE.includes("vercel.app");
+if (IS_PROD) {
+  ok("production: unknown path → REAL 404 (no soft-404)", sSpa.status === 404, `status ${sSpa.status}`);
+  const sRoute = await get("/projects");
+  ok("production: /projects deep link → 200 (SPA rewrite)", sRoute.status === 200 && sRoute.text.includes("Shoaib Arshad"), `status ${sRoute.status}`);
+} else {
+  ok("preview SPA fallback serves index.html for unknown path (client 404 UX)", sSpa.status === 200 && sSpa.text.includes("Shoaib Arshad"));
+}
 
 // ─── PART C — real browser: smoke + 404 noindex round-trip ─────────────────
 console.log("PART C — real browser");
@@ -132,9 +139,9 @@ ok("back home: noindex meta removed", await page.evaluate(() =>
 await page.goto(BASE + "/admin", { waitUntil: "networkidle", timeout: 45000 });
 ok("admin still loads (login gate visible)", await page.locator("input[type=password]").first().isVisible().catch(() => false));
 
-const badResponses = failedUrls.filter((u) => !/api\.github\.com/.test(u) && !/localhost:\d+\/api\//.test(u)); // github 403 = IP rate-limit noise; /api/* 5xx = static preview has no serverless (prod verifies the proxy live)
+const badResponses = failedUrls.filter((u) => !/api\.github\.com/.test(u) && !/localhost:\d+\/api\//.test(u) && !/definitely-not-a-page/.test(u)); // github 403 = IP rate-limit noise; /api/* 5xx = static preview has no serverless; the 404-probe path is INTENTIONALLY 404
 ok("no JS exceptions across all navigations", errors.length === 0, errors.length ? errors[0].slice(0, 120) : "");
-ok("no unexpected failed requests (excl. known preview noise)", badResponses.length === 0, badResponses.length ? badResponses[0].slice(0, 140) : "");
+ok("no unexpected failed requests (excl. known noise + intentional 404 probe)", badResponses.length === 0, badResponses.length ? badResponses[0].slice(0, 140) : "");
 mkdirSync("scripts/shots-v43", { recursive: true });
 await page.goto(BASE + "/", { waitUntil: "networkidle", timeout: 45000 });
 await page.screenshot({ path: "scripts/shots-v43/home-seo.png" });
