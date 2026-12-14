@@ -3,6 +3,27 @@
 ## Overview
 A production-ready AI portfolio assistant component that answers questions about Shoaib Arshad's skills, projects, education, and experience. The chatbot features a modern floating interface with glassmorphism design, theme awareness, and responsive mobile support.
 
+## RAG Architecture (v43) — Retrieval-Augmented Generation over the portfolio data
+
+The assistant no longer stuffs one static fact sheet into every prompt. It now runs a real RAG pipeline in `api/chat.js`:
+
+1. **Knowledge corpus** (`api/_rag/knowledge.js`) — merges three data sources into ~50 chunks:
+   - **Live admin content**: `content.json` read from Supabase Storage (`server/admin/store.js`) — edits made in `/admin` reach the AI within 60 seconds (module-scope cache, 2.5s read timeout, bundled `portfolio.js` as offline fallback).
+   - **Bundled portfolio module**: build-time data so the assistant is never blind.
+   - **Curated FAQ set**: `src/data/portfolioKnowledge.js` — 21 hand-written answers retrieved verbatim when relevant.
+   - Chunk types: `core` chunks (identity, contact/hiring, education/CGPA, catalog) are always injected; topical chunks (per-skill-category, per-project overview + deep dive with case study/metrics, experience, journey, FAQ) are retrieved per query.
+
+2. **Retrieval** (`api/_rag/retrieval.js`) — zero-dependency BM25 ranking in pure JS:
+   - Tokenizer + stopwords + a domain synonym map (60+ entries: "gpa"→"cgpa", "hire"→"available/opportunity", "where"→"location/Islamabad"…).
+   - Title/keyword hits are boosted 2.6x over body hits; verbatim phrase bonus; FAQ chunks get a 1.08x weight.
+   - Top 8 chunks + all core chunks → system prompt. Short follow-ups ("and the stack?") blend the previous user turn so the retriever keeps topic context.
+
+3. **Generation** — provider chain unchanged: `GLM_API_KEY` (Z.ai glm-4.5-flash) → Pollinations (keyless free) → 502 → client rule-based fallback. The system prompt now contains CORE FACTS + RETRIEVED KNOWLEDGE instead of the full static fact sheet.
+
+4. **Grounding transparency** — the API returns `sources: ["Projects", "FAQ", …]` and the chat UI renders a subtle "grounded: Projects · FAQ" line under AI answers, so recruiters can see the answer came from real data.
+
+Measured retrieval quality: 10/10 on the audit battery (`scripts/v43-rag-test.mjs` — project lookups, typo'd queries, synonym hits, follow-ups).
+
 ## Features
 ✅ Floating chat button on bottom-right corner
 ✅ Modern glassmorphism UI design  
@@ -18,6 +39,12 @@ A production-ready AI portfolio assistant component that answers questions about
 ## File Structure
 
 ```
+api/
+├── chat.js                   # RAG pipeline endpoint (retrieve → augment → generate)
+└── _rag/
+    ├── knowledge.js          # corpus builder: live CMS + bundled data + FAQs
+    └── retrieval.js          # BM25 search + synonym expansion + prompt context
+
 src/
 ├── components/
 │   ├── ChatBot.jsx           # Main chat window component

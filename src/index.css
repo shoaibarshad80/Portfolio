@@ -3369,3 +3369,57 @@ body.menu-open .fab-stack {
     0 24px 48px -26px color-mix(in srgb, var(--exp-tint) 38%, transparent),
     0 10px 30px -22px rgba(36, 38, 74, 0.35);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   v43 — MOBILE RESPONSIVENESS PASS (additions on top of hit-expand/fab-stack)
+   360/390/414px audit findings still uncovered by the v23-v42 systems.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1 · iOS Safari auto-zooms the viewport when focusing inputs < 16px.
+      Contact form fields use text-sm (14px) → 16px on phones. */
+@media (max-width: 640px) {
+  #contact input,
+  #contact textarea { font-size: 16px !important; }
+  .terminal-input { font-size: 16px; }
+}
+
+/* 2 · Tap targets on touch devices (contact links have no hit-expand). */
+@media (pointer: coarse) {
+  .contact-link {
+    padding: 10px 8px;
+    margin: -10px -8px;
+  }
+  .terminal-cmd-chip {
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 11.5px;
+  }
+}
+
+/* 3 · Journey — Clash Display's space glyph collapses at small sizes:
+      "Started BS" renders as "StartedBS". Loosen word gaps, give the
+      card a touch more room on phones. */
+.tl-card h3 { word-spacing: 0.12em; }
+@media (max-width: 639px) {
+  .tl-card { padding: 1rem; }
+  .tl-card h3 {
+    font-size: 17px;
+    word-spacing: 0.16em;
+    letter-spacing: 0.004em;
+  }
+}
+
+/* 4 · Back-to-top sits bottom-LEFT — mirror the fab-stack safe-area rule. */
+.backtotop {
+  left: calc(1rem + env(safe-area-inset-left, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 640px) {
+  .backtotop {
+    left: calc(1.5rem + env(safe-area-inset-left, 0px));
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (pointer: coarse) {
+  .backtotop { width: 44px; height: 44px; }
+}

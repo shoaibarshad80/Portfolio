@@ -1,7 +1,7 @@
 // Portfolio Knowledge Base for Chatbot Assistant
 // This file extracts and organizes all data from portfolio.js for the chatbot
 
-import { defaultProjects, defaultSkills, defaultPersonal, defaultExperience } from './portfolio';
+import { defaultProjects, defaultSkills, defaultPersonal, defaultExperience } from './portfolio.js';
 
 export const portfolioKnowledge = {
   // PERSONAL INFORMATION - Extract all fields

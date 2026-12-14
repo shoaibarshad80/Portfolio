@@ -243,6 +243,16 @@
   border-radius: 999px;
 }
 
+/* RAG grounding line — which data sections fed this answer */
+.chatbot-sources {
+  margin: 7px 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(129, 140, 248, 0.55);
+}
+
 .chatbot-source-glm {
   background: rgba(99, 102, 241, 0.18);
   color: #a5b4fc;
@@ -401,6 +411,17 @@
     border-right: none;
     border-bottom: none;
   }
+  /* iOS: 16px inputs never trigger the focus auto-zoom */
+  .chatbot-input { font-size: 16px; }
+  /* Home-indicator safe area so the send bar never sits under it */
+  .chatbot-input-area { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+
+/* ─── Touch devices: comfortable hit areas ───────────────────────────────── */
+@media (pointer: coarse) {
+  .chatbot-close-btn { width: 40px; height: 40px; }
+  .chatbot-send-btn { width: 42px; height: 42px; }
+  .chatbot-suggestion-btn { padding: 12px 14px; }
 }
 
 /* ─── Light theme — v27: the assistant follows the site theme ───────────── */

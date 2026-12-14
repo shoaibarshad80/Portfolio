@@ -86,13 +86,15 @@ export default function ChatBot({ isOpen, onClose }) {
       source = "instant";
     }
 
-    // 1) Try the fact-grounded AI endpoint (free, no key)
+    // 1) Try the RAG-grounded AI endpoint (free, no key)
+    let sources = null;
     if (!reply) {
       try {
         const ai = await askAI(history);
         if (ai?.reply) {
           reply = ai.reply;
           source = ai.source || "glm";
+          sources = ai.sources;
         }
       } catch { /* fall through */ }
     }
@@ -106,7 +108,7 @@ export default function ChatBot({ isOpen, onClose }) {
     }
 
     clearSlowTimer();
-    setMessages((prev) => [...prev, { id: idRef.current++, text: reply, sender: "bot", source, timestamp: new Date() }]);
+    setMessages((prev) => [...prev, { id: idRef.current++, text: reply, sender: "bot", source, sources, timestamp: new Date() }]);
     setIsLoading(false);
   };
 
@@ -167,7 +169,7 @@ export default function ChatBot({ isOpen, onClose }) {
                 <h3 className="chatbot-title">Portfolio Assistant</h3>
                 <p className="chatbot-subtitle">
                   <span className="chatbot-ai-dot" aria-hidden="true" />
-                  AI assistant · fact-grounded
+                  AI assistant · RAG-grounded
                 </p>
               </div>
             </div>
@@ -185,6 +187,11 @@ export default function ChatBot({ isOpen, onClose }) {
                 <div className="chatbot-message-text">
                   {renderRichText(message.text)}
                 </div>
+                {message.sender === "bot" && message.sources?.length > 0 && (
+                  <p className="chatbot-sources" aria-hidden="true">
+                    grounded: {message.sources.join(" · ")}
+                  </p>
+                )}
                 {message.sender === "bot" && message.source && (
                   <span className={`chatbot-source-badge chatbot-source-${message.source}`}>
                     {message.source === "glm" ? "AI" : "instant"}

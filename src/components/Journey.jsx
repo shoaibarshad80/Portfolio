@@ -136,7 +136,7 @@ function JourneyRow({ step, index, reduced, onActive, registerRow }) {
 
       {/* card — materializes from its own side (scrubbed, not one-shot) */}
       <motion.div
-        className={`pl-12 md:pl-0 ${dir === "left" ? "md:col-start-1 md:pr-2" : "md:col-start-2 md:pl-2"}`}
+        className={`pl-10 md:pl-0 ${dir === "left" ? "md:col-start-1 md:pr-2" : "md:col-start-2 md:pl-2"}`}
         style={reduced ? undefined : { x, opacity, scale, filter }}
       >
         <TimelineItem step={step} />

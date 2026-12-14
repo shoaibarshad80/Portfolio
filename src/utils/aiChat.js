@@ -20,7 +20,11 @@ export async function askAI(history) {
     const data = await res.json();
     if (!data?.ok || typeof data.reply !== "string" || !data.reply.trim()) return null;
 
-    return { reply: data.reply.trim(), source: data.source || "glm" };
+    return {
+      reply: data.reply.trim(),
+      source: data.source || "glm",
+      sources: Array.isArray(data.sources) ? data.sources : null,
+    };
   } catch {
     return null; // offline / rate-limited / endpoint missing → rule-based fallback
   }
