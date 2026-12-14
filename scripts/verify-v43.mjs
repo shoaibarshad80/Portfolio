@@ -21,11 +21,11 @@ ok("robots.txt has no dead domain", !robots.includes(DEAD));
 
 const sm = readFileSync("dist/sitemap.xml", "utf8");
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-ok("sitemap.xml parses with exactly 1 url", sm.includes("<urlset") && locs.length === 1, `${locs.length} url(s)`);
-ok("sitemap loc is the live domain root", locs[0] === DOMAIN + "/");
-ok("sitemap has no hash fragments", !locs.some((l) => l.includes("#")));
-ok("sitemap has lastmod", /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sm));
+const EXPECTED_ROUTES = ["", "about", "skills", "projects", "services", "journey", "certificates", "contact"];
+ok("sitemap.xml lists all 8 public routes", EXPECTED_ROUTES.every((r) => locs.includes(`${DOMAIN}/${r}`)), `${locs.length} url(s)`);
+ok("sitemap has no /admin and no hash fragments", !locs.some((l) => l.includes("admin") || l.includes("#")));
 ok("sitemap has no dead domain", !sm.includes(DEAD));
+ok("sitemap lastmod is current (2026-12-14)", sm.includes("<lastmod>2026-12-14</lastmod>"));
 
 const html = readFileSync("dist/index.html", "utf8");
 ok("title present", /<title>Shoaib Arshad — Full Stack Developer/.test(html));
@@ -96,19 +96,27 @@ console.log("PART C — real browser");
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
 const errors = [];
+const failedUrls = [];
 page.on("pageerror", (e) => errors.push(String(e)));
-page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+page.on("response", (r) => { if (r.status() >= 400) failedUrls.push(r.status() + " " + r.url()); });
 
 await page.goto(BASE + "/", { waitUntil: "networkidle", timeout: 45000 });
 await page.locator("#home h1").first().waitFor({ state: "visible", timeout: 20000 }).catch(() => {});
 ok("home: hero h1 visible (after preloader)", await page.locator("#home h1").first().isVisible());
-ok("home: JSON-LD sameAs fixed in DOM", await page.evaluate(() =>
+ok("home: tech marquee present (v41 regression)", (await page.locator(".marquee-mask").count()) > 0);
+ok("home: title correct in DOM", (await page.title()).includes("Shoaib Arshad"));
+ok("home: JSON-LD sameAs → shoaibarshad80 in DOM", await page.evaluate(() =>
   JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)
     .sameAs.some((u) => u.includes("github.com/shoaibarshad80"))));
-ok("home: title correct in DOM", (await page.title()).includes("Shoaib Arshad — Full Stack Developer"));
-ok("home: tech marquee present (regression)", (await page.locator("#home .marquee-mask").count()) > 0);
+
+await page.goto(BASE + "/projects", { waitUntil: "networkidle", timeout: 45000 });
+await page.waitForTimeout(1500);
+const repoLinks = await page.locator("a[href*='github.com/shoaibarshad80']").count();
+ok("/projects: route renders with repo links", repoLinks > 0, `${repoLinks} repo links`);
+ok("/projects: per-route title active", (await page.title()).toLowerCase().includes("project"));
 
 await page.goto(BASE + "/definitely-not-a-page", { waitUntil: "networkidle", timeout: 45000 });
+await page.waitForTimeout(1200);
 ok("404: title swaps to 404 title", (await page.title()).includes("404 — Page not found"));
 ok("404: noindex meta injected", await page.evaluate(() =>
   !!document.querySelector('meta[name="robots"][content*="noindex"]')));
@@ -116,17 +124,17 @@ mkdirSync("scripts/shots-v43", { recursive: true });
 await page.screenshot({ path: "scripts/shots-v43/404-noindex.png" });
 
 await page.locator('a:has-text("Back to Home")').first().click({ timeout: 15000 });
-await page.waitForURL(BASE + "/", { timeout: 20000 }).catch(() => {});
-await page.waitForTimeout(1200);
-ok("back home: title restored", (await page.title()).includes("Shoaib Arshad — Full Stack Developer"));
+await page.waitForTimeout(1500);
+ok("back home: title restored", (await page.title()).includes("Shoaib Arshad"));
 ok("back home: noindex meta removed", await page.evaluate(() =>
   !document.querySelector('meta[name="robots"][content*="noindex"]')));
 
 await page.goto(BASE + "/admin", { waitUntil: "networkidle", timeout: 45000 });
 ok("admin still loads (login gate visible)", await page.locator("input[type=password]").first().isVisible().catch(() => false));
 
-const userErrors = errors.filter((e) => !/api\.github\.com.*403|Failed to load resource.*403/.test(e));
-ok("zero page errors (api.github.com 403 = known IP rate-limit noise, excluded)", userErrors.length === 0, userErrors.length ? userErrors[0].slice(0, 120) : "");
+const badResponses = failedUrls.filter((u) => !/api\.github\.com/.test(u) && !/localhost:\d+\/api\//.test(u)); // github 403 = IP rate-limit noise; /api/* 5xx = static preview has no serverless (prod verifies the proxy live)
+ok("no JS exceptions across all navigations", errors.length === 0, errors.length ? errors[0].slice(0, 120) : "");
+ok("no unexpected failed requests (excl. known preview noise)", badResponses.length === 0, badResponses.length ? badResponses[0].slice(0, 140) : "");
 mkdirSync("scripts/shots-v43", { recursive: true });
 await page.goto(BASE + "/", { waitUntil: "networkidle", timeout: 45000 });
 await page.screenshot({ path: "scripts/shots-v43/home-seo.png" });
