@@ -247,7 +247,7 @@ export default function Journey() {
                 scaleY: reduced ? 1 : scaleY,
                 /* v24.1 chromatic spine — indigo → violet → cyan → emerald;
                    v27 — the glow tint follows the traveling tip */
-                background: "linear-gradient(to bottom, #22c55e, #a855f7 32%, #2dd4bf 66%, #34d399)",
+                background: "linear-gradient(to bottom, #22c55e, #4ade80 32%, #2dd4bf 66%, #34d399)",
                 boxShadow: reduced ? "0 0 12px rgba(74, 222, 128, 0.5)" : spineGlow,
               }}
             />

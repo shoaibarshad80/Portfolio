@@ -15,10 +15,10 @@ import { EASE_OUT } from "./motion/ease";
 const categoryMeta = {
   Frontend: { icon: "code", color: "#2dd4bf" },
   Backend: { icon: "server", color: "#34d399" },
-  Databases: { icon: "database", color: "#fbbf24" },
+  Databases: { icon: "database", color: "#a3e635" },
   Languages: { icon: "binary", color: "#6ee7b7" },
-  Tools: { icon: "wrench", color: "#f472b6" },
-  "Soft Skills": { icon: "handshake", color: "#60a5fa" },
+  Tools: { icon: "wrench", color: "#5eead4" },
+  "Soft Skills": { icon: "handshake", color: "#86efac" },
 };
 
 /* Real proficiency numbers — the site's own historical "Core proficiencies"

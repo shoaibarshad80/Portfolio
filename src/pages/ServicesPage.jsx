@@ -1,8 +1,6 @@
+import { waNumber } from "../utils/whatsapp";
 import { useRef, useState } from "react";
-import {
-  Briefcase, Globe, LayoutDashboard, Monitor, Database, Rocket, Wrench,
-  Code2, Route, CalendarCheck, HelpCircle, Check, ArrowRight, MessageCircle,
-} from "lucide-react";
+import { ArrowRight, Briefcase, CalendarCheck, Check, Code2, Database, Globe, HelpCircle, LayoutDashboard, MessageCircle, Monitor, Plus, Rocket, Route, Wrench } from "lucide-react";
 import SectionHeader from "../components/motion/SectionHeader";
 import Reveal from "../components/motion/Reveal";
 import PageNextNav from "../components/PageNextNav";
@@ -160,7 +158,7 @@ export default function ServicesPage() {
           <SectionHeader
             index="01"
             icon={Briefcase}
-            tint="#fbbf24"
+            tint="#a3e635"
             label="Services"
             title="What I can build for you."
             accent={["build"]}
@@ -170,7 +168,7 @@ export default function ServicesPage() {
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5 mt-12">
             {list.map((s, i) => {
               const Icon = ICONS[s.icon] || Briefcase;
-              const tint = s.tint || "#fbbf24";
+              const tint = s.tint || "#a3e635";
               return (
                 <Reveal key={s.id || i} delay={0.05 * i} className="h-full">
                   <article
@@ -179,7 +177,7 @@ export default function ServicesPage() {
                   >
                     <div className="flex items-start justify-between mb-5">
                       <span
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-110"
+                        className="ico-tile flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-110"
                         style={{ color: tint, borderColor: `${tint}38`, background: `${tint}12` }}
                         aria-hidden="true"
                       >
@@ -335,9 +333,7 @@ export default function ServicesPage() {
                     className="btn-primary px-6 py-3.5 rounded-xl font-display font-semibold text-sm inline-flex items-center gap-2.5 disabled:opacity-60 glow-on-hover">
                     {status === "sending" ? "Sending…" : "Send booking request"}
                     {status !== "sending" && (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
+                      <ArrowRight size={14} strokeWidth={2.5} aria-hidden="true" />
                     )}
                   </button>
                   <p aria-live="polite" className="font-body text-sm">
@@ -371,11 +367,11 @@ export default function ServicesPage() {
               </div>
 
               <a
-                href={`https://wa.me/${(personal.phone || "").replace(/\D/g, "")}?text=${waText}`}
+                href={`https://wa.me/${waNumber(personal.phone)}?text=${waText}`}
                 target="_blank" rel="noreferrer"
                 className="group flex items-center gap-4 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] px-5 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/50"
               >
-                <span className="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0" aria-hidden="true">
+                <span className="ico-tile w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0" aria-hidden="true">
                   <MessageCircle size={18} strokeWidth={2} />
                 </span>
                 <span className="min-w-0">
@@ -408,7 +404,7 @@ export default function ServicesPage() {
                   <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-semibold text-text-primary text-[15px] marker:content-none">
                     {f.q}
                     <span className="w-7 h-7 rounded-full border border-border-mid flex items-center justify-center text-text-muted shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14" /></svg>
+                      <Plus size={12} strokeWidth={2.5} aria-hidden="true" />
                     </span>
                   </summary>
                   <p className="font-body text-sm text-text-secondary leading-relaxed mt-4">{f.a}</p>

@@ -85,7 +85,7 @@ function FeaturedWork() {
         <SectionHeader
           index="03"
           icon={Rocket}
-          tint="#f472b6"
+          tint="#5eead4"
           label="Projects"
           title="The builds I'd show first."
           accent={["first."]}
@@ -144,7 +144,7 @@ function ServiceTile({ service: s }) {
     >
       <div className="flex items-center justify-between gap-2">
         <span
-          className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+          className="ico-tile w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
           style={{ background: `${s.tint}14`, border: `1px solid ${s.tint}35`, color: s.tint }}
         >
           <Icon size={18} strokeWidth={2} aria-hidden="true" />
@@ -180,7 +180,7 @@ function ServicesTeaser() {
         <SectionHeader
           index="06"
           icon={Briefcase}
-          tint="#fbbf24"
+          tint="#a3e635"
           label="Services"
           title="Like the work? Book it."
           accent={["Book"]}

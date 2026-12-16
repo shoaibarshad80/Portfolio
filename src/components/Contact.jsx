@@ -1,6 +1,8 @@
+import { waNumber } from "../utils/whatsapp";
+import { BrandLinkedIn, BrandWhatsApp } from "./icons/BrandIcons";
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { Mail } from "lucide-react";
+import { ArrowRight, CircleAlert, CircleCheckBig, LoaderCircle, Mail, MapPin, Send } from "lucide-react";
 import { usePortfolio } from "../hooks/usePortfolio";
 import SectionHeader from "./motion/SectionHeader";
 
@@ -44,7 +46,7 @@ export default function Contact() {
     return () => observer.disconnect();
   }, []);
 
-  const phoneDigits = (personal.phone || "").replace(/\D/g, "");
+  const phoneDigits = waNumber(personal.phone);
 
   const validate = () => {
     const errs = {};
@@ -256,16 +258,12 @@ export default function Contact() {
             >
               {status === "sending" ? (
                 <>
-                  <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                  </svg>
+                  <LoaderCircle size={16} strokeWidth={2.5} className="animate-spin" aria-hidden="true" />
                   Sending...
                 </>
               ) : (
                 <>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                  </svg>
+                  <Send size={16} strokeWidth={2.5} aria-hidden="true" />
                   Send Message
                 </>
               )}
@@ -274,19 +272,19 @@ export default function Contact() {
             {/* Status messages */}
             {status === "success" && (
               <div role="status" className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                <CircleCheckBig size={18} strokeWidth={2.5} color="#34d399" aria-hidden="true" />
                 <p className="font-body text-sm text-emerald-400">Thanks! Your message has been sent. I'll get back to you soon.</p>
               </div>
             )}
             {status === "error" && (
               <div role="alert" className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2.5"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                <CircleAlert size={18} strokeWidth={2.5} color="#f87171" aria-hidden="true" />
                 <p className="font-body text-sm text-red-400">Something went wrong. Please try again or email me directly.</p>
               </div>
             )}
             {status === "fallback" && (
               <div role="status" className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+                <Mail size={18} strokeWidth={2.5} color="#2dd4bf" aria-hidden="true" />
                 <p className="font-body text-sm text-accent-cyan">
                   Your email app should open in a moment. If nothing happens, email me directly at{" "}
                   <a href={`mailto:${personal.email}?subject=${encodeURIComponent("[Portfolio Contact] Hello")}`} className="underline">{personal.email}</a>
@@ -303,28 +301,28 @@ export default function Contact() {
               rel="noreferrer"
               className="card-border-glow rounded-xl p-5 bg-bg-card flex items-center gap-4 group"
             >
-              <div className="w-11 h-11 rounded-xl bg-[#25D366]/10 border border-[#25D366]/25 flex items-center justify-center flex-shrink-0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.758.455 3.414 1.258 4.868L2 22l5.312-1.392c1.401.763 3.001 1.196 4.7 1.196 5.506 0 9.988-4.482 9.988-9.988C22 6.482 17.518 2 12.012 2zm4.786 14.193c-.272.763-1.392 1.4-2.155 1.508-.654.098-1.503.185-4.408-.98-3.723-1.492-6.13-5.267-6.315-5.512-.185-.245-1.503-2-1.503-3.816 0-1.815.959-2.709 1.303-3.069.344-.36.758-.45.998-.45.24 0 .48.01.688.02.218.01.512-.08.8-.08.288 0 .584.09.83.676.24.58.83 2.02.9 2.16.07.14.12.3.02.5-.1.2-.15.33-.3.51-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.3.8 1.31 1.71 2.12.91.81 1.67 1.06 1.91 1.19.24.13.38.11.52-.05.14-.17.62-.72.79-.97.17-.25.34-.21.58-.12.24.09 1.52.72 1.79.85.27.14.45.2.51.31.06.11.06.66-.21 1.42z"/></svg>
+              <div className="ico-tile w-11 h-11 rounded-xl bg-[#25D366]/10 border border-[#25D366]/25 flex items-center justify-center flex-shrink-0">
+                <BrandWhatsApp size={20} color="#25D366" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-semibold text-text-primary text-sm">Message on WhatsApp</div>
                 <div className="font-body text-xs text-text-muted">Fastest reply · usually within hours</div>
               </div>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-text-muted group-hover:text-accent-indigo transition-colors"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <ArrowRight size={14} strokeWidth={2.5} className="text-text-muted group-hover:text-accent-indigo transition-colors" aria-hidden="true" />
             </a>
 
             <a
               href={`mailto:${personal.email}`}
               className="card-border-glow rounded-xl p-5 bg-bg-card flex items-center gap-4 group"
             >
-              <div className="w-11 h-11 rounded-xl bg-accent-indigo/10 border border-accent-indigo/25 flex items-center justify-center flex-shrink-0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+              <div className="ico-tile w-11 h-11 rounded-xl bg-accent-indigo/10 border border-accent-indigo/25 flex items-center justify-center flex-shrink-0">
+                <Mail size={20} strokeWidth={2} color="#4ade80" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-semibold text-text-primary text-sm">Email Me</div>
                 <div className="font-body text-xs text-text-muted truncate">{personal.email}</div>
               </div>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-text-muted group-hover:text-accent-indigo transition-colors"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <ArrowRight size={14} strokeWidth={2.5} className="text-text-muted group-hover:text-accent-indigo transition-colors" aria-hidden="true" />
             </a>
 
             <a
@@ -333,19 +331,19 @@ export default function Contact() {
               rel="noreferrer"
               className="card-border-glow rounded-xl p-5 bg-bg-card flex items-center gap-4 group"
             >
-              <div className="w-11 h-11 rounded-xl bg-[#0A66C2]/10 border border-[#0A66C2]/25 flex items-center justify-center flex-shrink-0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
+              <div className="ico-tile w-11 h-11 rounded-xl bg-[#0A66C2]/10 border border-[#0A66C2]/25 flex items-center justify-center flex-shrink-0">
+                <BrandLinkedIn size={20} color="#0A66C2" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-semibold text-text-primary text-sm">Connect on LinkedIn</div>
                 <div className="font-body text-xs text-text-muted">shoaib-arshad</div>
               </div>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-text-muted group-hover:text-accent-indigo transition-colors"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <ArrowRight size={14} strokeWidth={2.5} className="text-text-muted group-hover:text-accent-indigo transition-colors" aria-hidden="true" />
             </a>
 
             <div className="card-border-glow rounded-xl p-5 bg-bg-card">
               <div className="flex items-center gap-2 mb-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-text-muted"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                <MapPin size={16} strokeWidth={2} className="text-text-muted" aria-hidden="true" />
                 <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">Location</span>
               </div>
               <div className="font-body text-sm text-text-secondary">{personal.location}</div>

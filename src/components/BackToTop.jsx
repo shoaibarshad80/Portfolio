@@ -1,3 +1,4 @@
+import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /**
@@ -39,9 +40,7 @@ export default function BackToTop() {
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
       }`}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:-translate-y-0.5">
-        <polyline points="18 15 12 9 6 15" />
-      </svg>
+      <ArrowUp size={16} strokeWidth={2.5} className="transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
     </button>
   );
 }

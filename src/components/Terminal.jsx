@@ -1,3 +1,4 @@
+import { waNumber } from "../utils/whatsapp";
 import { useEffect, useRef, useState } from "react";
 import { usePortfolio } from "../hooks/usePortfolio";
 import { useNavigate } from "react-router-dom";
@@ -231,7 +232,7 @@ export default function Terminal() {
           {
             k: "links",
             items: [
-              { label: "WhatsApp", href: `https://wa.me/${(personal.phone || "").replace(/\D/g, "")}` },
+              { label: "WhatsApp", href: `https://wa.me/${waNumber(personal.phone)}` },
               { label: "Email", href: `mailto:${personal.email}` },
               { label: "LinkedIn", href: personal.linkedin },
               { label: "GitHub", href: personal.github },
