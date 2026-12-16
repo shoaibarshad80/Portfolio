@@ -3792,3 +3792,61 @@ main p a:not([class*="btn"]):not([class*="rounded"]):hover { background-size: 10
   .ico-tile, .ico-tile svg, .ico-tile::after { transition: none !important; }
 }
 
+/* ═══ v45 — motion layer: ambient orbs, moving gradients, scroll-driven reveals ═══ */
+/* slow drifting light behind every page (fixed, under content) */
+.ambient-orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.ambient-orbs i {
+  position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.11;
+  animation: orbFloat 26s ease-in-out infinite alternate;
+}
+.ambient-orbs i:nth-child(1) { width: 38vw; height: 38vw; left: -10vw; top: 20vh; background: #22c55e; }
+.ambient-orbs i:nth-child(2) { width: 30vw; height: 30vw; right: -8vw; top: 55vh; background: #0d9488; animation-duration: 32s; animation-delay: -8s; }
+.ambient-orbs i:nth-child(3) { width: 22vw; height: 22vw; left: 40vw; bottom: -12vh; background: #16a34a; animation-duration: 38s; animation-delay: -16s; opacity: 0.08; }
+@keyframes orbFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -8vh, 0) scale(1.15); }
+  100% { transform: translate3d(-4vw, 6vh, 0) scale(0.92); }
+}
+[data-theme="light"] .ambient-orbs i { opacity: 0.09; }
+
+/* gradient headline words keep flowing slowly */
+.text-gradient-indigo, .text-gradient-cyan {
+  background-size: 220% 100%;
+  animation: gradFlow 7s ease-in-out infinite alternate;
+}
+@keyframes gradFlow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* scroll-driven entrances (browsers with view timelines; others keep the
+   existing reveal system unchanged) */
+@supports (animation-timeline: view()) {
+  main section img:not([class*="avatar"]):not([class*="rounded-full"]) {
+    animation: imgIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  @keyframes imgIn {
+    from { clip-path: inset(12% 6% 12% 6% round 16px); scale: 1.08; opacity: 0.4; }
+    to { clip-path: inset(0 0 0 0 round 0px); scale: 1; opacity: 1; }
+  }
+  .ico-tile {
+    animation: tileIn linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 70%;
+  }
+  @keyframes tileIn {
+    from { rotate: -18deg; scale: 0.6; opacity: 0; }
+    to { rotate: 0deg; scale: 1; opacity: 1; }
+  }
+  .grad-line {
+    transform-origin: left;
+    animation: lineIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  @keyframes lineIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orbs i, .text-gradient-indigo, .text-gradient-cyan { animation: none; }
+  main section img, .ico-tile, .grad-line { animation: none !important; }
+}
