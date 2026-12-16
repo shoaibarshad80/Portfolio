@@ -1,3 +1,5 @@
+import { waNumber } from "../utils/whatsapp";
+import { ArrowRight, Award, BriefcaseBusiness, ChevronDown, Cpu, FolderKanban, House, Mail, Moon, Route, Search, Sun, UserRound } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -7,33 +9,28 @@ import { getLenis } from "../hooks/useLenis";
 // v28/v33 — multi-page navigation. Each link is a real route; NavLink drives
 // the active state (`.nav-link.active`), Home needs `end` so it only matches "/".
 const navLinks = [
-  { label: "Home", to: "/", end: true },
-  { label: "About", to: "/about" },
-  { label: "Skills", to: "/skills" },
-  { label: "Projects", to: "/projects" },
-  { label: "Services", to: "/services" },
-  { label: "Journey", to: "/journey" },
-  { label: "Certificates", to: "/certificates" },
-  { label: "Contact", to: "/contact" },
+  { label: "Home", to: "/", end: true, icon: House },
+  { label: "About", to: "/about", icon: UserRound },
+  { label: "Skills", to: "/skills", icon: Cpu },
+  { label: "Projects", to: "/projects", icon: FolderKanban },
+  { label: "Services", to: "/services", icon: BriefcaseBusiness },
+  { label: "Journey", to: "/journey", icon: Route },
+  { label: "Certificates", to: "/certificates", icon: Award },
+  { label: "Contact", to: "/contact", icon: Mail },
 ];
 // Desktop bar shows the main pages; the rest live under "More"
-const PRIMARY = ["/about", "/skills", "/projects", "/services", "/contact"];
+const PRIMARY = ["/", "/about", "/skills", "/projects", "/services", "/contact"];
 const primaryLinks = navLinks.filter((l) => PRIMARY.includes(l.to));
 const moreLinks = navLinks.filter((l) => l.to !== "/" && !PRIMARY.includes(l.to));
 
 function SunIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
+    <Sun size={15} strokeWidth={2} aria-hidden="true" />
   );
 }
 function MoonIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
+    <Moon size={15} strokeWidth={2} aria-hidden="true" />
   );
 }
 
@@ -195,7 +192,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
                     <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                   )}
                   <span className="relative z-[1]">More</span>
-                  <svg className={`relative z-[1] transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  <ChevronDown size={12} strokeWidth={2.2} className={`relative z-[1] transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
                 {moreOpen && (
                   <motion.div
@@ -211,8 +208,9 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
                         to={link.to}
                         role="menuitem"
                         onClick={() => setMoreOpen(false)}
-                        className={({ isActive }) => `nav-more-item ${isActive ? "active" : ""}`}
+                        className={({ isActive }) => `nav-more-item flex items-center gap-2.5 ${isActive ? "active" : ""}`}
                       >
+                        <link.icon size={15} strokeWidth={1.8} className="nav-more-ico" aria-hidden="true" />
                         {link.label}
                       </NavLink>
                     ))}
@@ -222,7 +220,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
             </div>
 
             <a
-              href={`https://wa.me/${(personal.phone||"").replace(/\D/g, "")}?text=Hi%20${encodeURIComponent(personal.name.split(" ")[0])}!%20I%27d%20like%20to%20talk.`}
+              href={`https://wa.me/${waNumber(personal.phone)}?text=Hi%20${encodeURIComponent(personal.name.split(" ")[0])}!%20I%27d%20like%20to%20talk.`}
               target="_blank"
               rel="noreferrer"
               className="btn-primary ml-2 flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold font-body"
@@ -252,9 +250,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
               aria-label="Open command palette"
               className="hidden sm:flex items-center gap-2 h-9 pl-3 pr-2 rounded-full bg-bg-secondary border border-border-subtle text-text-muted hover:text-accent-indigo hover:border-accent-indigo/40 transition-all"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
+              <Search size={14} strokeWidth={2} aria-hidden="true" />
               <span className="hidden lg:inline font-mono text-[10px] tracking-wide">{isApple ? "⌘" : "Ctrl+"}K</span>
             </button>
 
@@ -286,16 +282,16 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) => `nm-link ${isActive ? "active" : ""}`}
                 >
-                  <span className="nm-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="nm-ico" aria-hidden="true"><link.icon size={18} strokeWidth={1.8} /></span>
                   <span className="nm-label">{link.label}</span>
-                  <svg className="nm-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                  <ArrowRight size={16} strokeWidth={2} className="nm-arrow" aria-hidden="true" />
                 </NavLink>
               </li>
             ))}
           </ul>
           <div className="nm-foot" style={{ "--i": navLinks.length }}>
             <a
-              href={`https://wa.me/${(personal.phone||"").replace(/\D/g, "")}?text=Hi%20${encodeURIComponent(personal.name.split(" ")[0])}!%20I%27d%20like%20to%20talk.`}
+              href={`https://wa.me/${waNumber(personal.phone)}?text=Hi%20${encodeURIComponent(personal.name.split(" ")[0])}!%20I%27d%20like%20to%20talk.`}
               target="_blank"
               rel="noreferrer"
               className="btn-primary py-3 rounded-xl text-sm font-medium font-display text-center block glow-on-hover"
