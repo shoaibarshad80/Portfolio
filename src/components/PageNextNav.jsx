@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "./motion/Reveal";
 
@@ -12,13 +13,13 @@ import Reveal from "./motion/Reveal";
    ────────────────────────────────────────────────────────────────────────── */
 
 const ORDER = [
-  { key: "about", path: "/about", label: "About", hint: "Who I am & how I work", tint: "#818cf8" },
-  { key: "skills", path: "/skills", label: "Skills", hint: "The full toolkit, in numbers", tint: "#22d3ee" },
-  { key: "projects", path: "/projects", label: "Projects", hint: "Every production build", tint: "#f472b6" },
-  { key: "services", path: "/services", label: "Services", hint: "Hire me — book a service", tint: "#fbbf24" },
+  { key: "about", path: "/about", label: "About", hint: "Who I am & how I work", tint: "#4ade80" },
+  { key: "skills", path: "/skills", label: "Skills", hint: "The full toolkit, in numbers", tint: "#2dd4bf" },
+  { key: "projects", path: "/projects", label: "Projects", hint: "Every production build", tint: "#5eead4" },
+  { key: "services", path: "/services", label: "Services", hint: "Hire me — book a service", tint: "#a3e635" },
   { key: "journey", path: "/journey", label: "Journey", hint: "2021 → now, milestone by milestone", tint: "#34d399" },
-  { key: "certificates", path: "/certificates", label: "Certificates", hint: "Verified credentials & scans", tint: "#a78bfa" },
-  { key: "contact", path: "/contact", label: "Contact", hint: "Start a conversation", tint: "#818cf8" },
+  { key: "certificates", path: "/certificates", label: "Certificates", hint: "Verified credentials & scans", tint: "#6ee7b7" },
+  { key: "contact", path: "/contact", label: "Contact", hint: "Start a conversation", tint: "#4ade80" },
 ];
 
 export default function PageNextNav({ current }) {
@@ -48,9 +49,7 @@ export default function PageNextNav({ current }) {
               to={prev.path}
               className="group flex items-center gap-4 rounded-2xl border border-border-subtle bg-bg-card px-5 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent-indigo/40"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-text-muted transition-all duration-300 group-hover:-translate-x-1 group-hover:text-accent-indigo">
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
+              <ArrowLeft size={18} strokeWidth={2} className="shrink-0 text-text-muted transition-all duration-300 group-hover:-translate-x-1 group-hover:text-accent-indigo" aria-hidden="true" />
               <span className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-widest text-text-muted mb-1">Previous</span>
                 <span className="block font-display font-semibold text-text-primary group-hover:text-accent-indigo transition-colors truncate">
@@ -84,9 +83,7 @@ export default function PageNextNav({ current }) {
                   style={{ borderColor: `${next.tint}55`, color: next.tint, background: `${next.tint}12` }}
                   aria-hidden="true"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
+                  <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
                 </span>
               </span>
             </Link>

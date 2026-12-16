@@ -149,7 +149,7 @@ export const content = {
       ],
       "live": "https://farooqagensies.com/",
       "github": null,
-      "accentHex": "#818cf8",
+      "accentHex": "#4ade80",
       "badge": "Live · Client Project",
       "date": "May 2026",
       "screenshots": [
@@ -236,7 +236,7 @@ export const content = {
       ],
       "live": "https://spend-smart-expense-manager.vercel.app/",
       "github": "https://github.com/shoaibarshad80/Spend-Smart",
-      "accentHex": "#22d3ee",
+      "accentHex": "#2dd4bf",
       "badge": "Full Stack",
       "date": "Jan 2023",
       "screenshots": [
@@ -296,7 +296,7 @@ export const content = {
       ],
       "live": null,
       "github": "https://github.com/shoaibarshad80/E-Shop-Website",
-      "accentHex": "#a5b4fc",
+      "accentHex": "#86efac",
       "badge": "Frontend",
       "date": "Jan 2023",
       "screenshots": ["eshop-home.webp", "eshop-listing.webp"],
@@ -362,7 +362,7 @@ export const content = {
       ],
       "live": null,
       "github": "https://github.com/shoaibarshad80/School-Mangment-System-Mini-FYP-",
-      "accentHex": "#67e8f9",
+      "accentHex": "#5eead4",
       "badge": "Active Deployment",
       "date": "Jan 2022",
       "screenshots": [
@@ -481,7 +481,7 @@ export const content = {
     {
       "id": "web-app",
       "icon": "globe",
-      "tint": "#818cf8",
+      "tint": "#4ade80",
       "title": "Full-Stack Web Applications",
       "tagline": "React frontends on Firebase/Supabase backends — built, deployed and handed over running.",
       "deliverables": [
@@ -496,7 +496,7 @@ export const content = {
     {
       "id": "dashboard",
       "icon": "layout-dashboard",
-      "tint": "#22d3ee",
+      "tint": "#2dd4bf",
       "title": "Admin Dashboards & Business Tools",
       "tagline": "Role-based control panels that replace spreadsheets, registers and paperwork.",
       "deliverables": [
@@ -526,7 +526,7 @@ export const content = {
     {
       "id": "database",
       "icon": "database",
-      "tint": "#fbbf24",
+      "tint": "#a3e635",
       "title": "Database Design & SQL",
       "tagline": "Clean schemas, fast queries and backups you can actually restore.",
       "deliverables": [
@@ -541,7 +541,7 @@ export const content = {
     {
       "id": "landing",
       "icon": "rocket",
-      "tint": "#f472b6",
+      "tint": "#5eead4",
       "title": "Landing Pages & Portfolios",
       "tagline": "Fast, SEO-ready pages that load in under two seconds and look premium.",
       "deliverables": [
@@ -556,7 +556,7 @@ export const content = {
     {
       "id": "maintenance",
       "icon": "wrench",
-      "tint": "#a78bfa",
+      "tint": "#6ee7b7",
       "title": "Maintenance & Performance",
       "tagline": "Ongoing care for existing sites: fixes, speed work and content updates.",
       "deliverables": [

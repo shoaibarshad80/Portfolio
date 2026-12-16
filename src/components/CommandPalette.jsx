@@ -1,3 +1,5 @@
+import { waNumber } from "../utils/whatsapp";
+import { Search } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePortfolio } from "../hooks/usePortfolio";
@@ -92,7 +94,7 @@ export default function CommandPalette() {
     { group: "Actions", label: "Copy email address", hint: copied ? "Copied ✓" : personal.email, icon: "⧉", copy: true },
     { group: "Links", label: "Open GitHub", hint: personal.github.replace(/^https?:\/\//, "").replace(/\/$/, ""), icon: "↗", href: personal.github },
     { group: "Links", label: "Open LinkedIn", hint: "in/shoaib-arshad", icon: "↗", href: personal.linkedin },
-    { group: "Links", label: "WhatsApp", hint: personal.phone, icon: "↗", href: `https://wa.me/${(personal.phone || "").replace(/\D/g, "")}` },
+    { group: "Links", label: "WhatsApp", hint: personal.phone, icon: "↗", href: `https://wa.me/${waNumber(personal.phone)}` },
   ];
 
   const filtered = commands.filter((c) => {
@@ -139,9 +141,7 @@ export default function CommandPalette() {
       >
         {/* Search input */}
         <div className="flex items-center gap-3 px-5 py-4 border-b border-border-subtle">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-text-muted flex-shrink-0">
-            <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
+          <Search size={16} strokeWidth={2} className="text-text-muted flex-shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"

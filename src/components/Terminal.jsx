@@ -1,3 +1,4 @@
+import { waNumber } from "../utils/whatsapp";
 import { useEffect, useRef, useState } from "react";
 import { usePortfolio } from "../hooks/usePortfolio";
 import { useNavigate } from "react-router-dom";
@@ -40,9 +41,9 @@ const COMMANDS = [
 const BARS = [
   { label: "React.js", pct: 90, c1: "#61dafb", c2: "#38bdf8" },
   { label: "JavaScript (ES6+)", pct: 88, c1: "#f7df1e", c2: "#facc15" },
-  { label: "Tailwind CSS", pct: 92, c1: "#38bdf8", c2: "#22d3ee" },
+  { label: "Tailwind CSS", pct: 92, c1: "#38bdf8", c2: "#2dd4bf" },
   { label: "Node.js / Express", pct: 80, c1: "#68a063", c2: "#3ecf8e" },
-  { label: "SQL / MSSQL", pct: 85, c1: "#818cf8", c2: "#a5b4fc" },
+  { label: "SQL / MSSQL", pct: 85, c1: "#4ade80", c2: "#86efac" },
   { label: "Firebase / Supabase", pct: 84, c1: "#ffca28", c2: "#fbbf24" },
 ];
 
@@ -231,7 +232,7 @@ export default function Terminal() {
           {
             k: "links",
             items: [
-              { label: "WhatsApp", href: `https://wa.me/${(personal.phone || "").replace(/\D/g, "")}` },
+              { label: "WhatsApp", href: `https://wa.me/${waNumber(personal.phone)}` },
               { label: "Email", href: `mailto:${personal.email}` },
               { label: "LinkedIn", href: personal.linkedin },
               { label: "GitHub", href: personal.github },
@@ -271,7 +272,7 @@ export default function Terminal() {
           ["Shell", "shoaib-sh (interactive)"],
           ["Location", personal.location],
         ];
-        push([{ k: "neofetch", art: NEOFETCH_ART, info, palette: ["#6366f1", "#818cf8", "#22d3ee", "#67e8f9", "#4ade80", "#fbbf24"] }]);
+        push([{ k: "neofetch", art: NEOFETCH_ART, info, palette: ["#22c55e", "#4ade80", "#2dd4bf", "#5eead4", "#4ade80", "#fbbf24"] }]);
         break;
       }
 

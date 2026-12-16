@@ -11,7 +11,7 @@ import usePageSEO from "../hooks/usePageSEO";
 const CLUSTERS = [
   {
     n: "01",
-    tint: "#818cf8",
+    tint: "#4ade80",
     title: "Web platforms",
     builds: "React · Tailwind · Node · Firebase · Supabase",
     out: "Complete products: storefronts, customer portals and dashboards with auth, real-time data and hosting — deployed, not demoed.",
@@ -27,7 +27,7 @@ const CLUSTERS = [
   },
   {
     n: "03",
-    tint: "#fbbf24",
+    tint: "#a3e635",
     title: "Data layer",
     builds: "Schema design · Queries · Firestore",
     out: "The invisible half of every build: normalized schemas, fast queries and sync rules that keep stock counts honest at 2am.",
@@ -65,7 +65,7 @@ export default function SkillsPage() {
                 <article className="h-full rounded-2xl border border-border-subtle bg-bg-card p-6 flex flex-col transition-all duration-300 hover:-translate-y-1">
                   <div className="flex items-center justify-between mb-4">
                     <span
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border font-mono text-[11px]"
+                      className="ico-tile flex h-9 w-9 items-center justify-center rounded-lg border font-mono text-[11px]"
                       style={{ color: c.tint, borderColor: `${c.tint}38`, background: `${c.tint}12` }}
                       aria-hidden="true"
                     >
@@ -97,7 +97,7 @@ export default function SkillsPage() {
         text="The Services page bundles these clusters into six bookable services — each with deliverables, timelines and production proof attached."
         primary={{ to: "/services", label: "Book a service" }}
         ghost={{ to: "/projects", label: "See the projects" }}
-        tint="#fbbf24"
+        tint="#a3e635"
       />
 
       <PageNextNav current="skills" />

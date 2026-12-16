@@ -1,3 +1,6 @@
+import { waNumber } from "../utils/whatsapp";
+import { BrandWhatsApp } from "../components/icons/BrandIcons";
+import { ArrowLeft } from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { usePortfolio } from "../hooks/usePortfolio";
@@ -65,18 +68,16 @@ export default function NotFound() {
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link to="/" className="btn-primary px-6 py-3.5 rounded-xl font-display font-semibold text-sm flex items-center gap-2.5 group glow-on-hover">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:-translate-x-1">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
+            <ArrowLeft size={14} strokeWidth={2.5} className="transition-transform group-hover:-translate-x-1" aria-hidden="true" />
             Back to Home
           </Link>
           <a
-            href={`https://wa.me/${(personal.phone || "").replace(/\D/g, "")}`}
+            href={`https://wa.me/${waNumber(personal.phone)}`}
             target="_blank"
             rel="noreferrer"
             className="btn-ghost px-6 py-3.5 rounded-xl font-display font-semibold text-sm flex items-center gap-2.5 glow-on-hover"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.758.455 3.414 1.258 4.868L2 22l5.312-1.392c1.401.763 3.001 1.196 4.7 1.196 5.506 0 9.988-4.482 9.988-9.988C22 6.482 17.518 2 12.012 2z" /></svg>
+            <BrandWhatsApp size={14} />
             Contact Me
           </a>
         </div>

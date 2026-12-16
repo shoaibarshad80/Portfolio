@@ -33,7 +33,7 @@ import { mapGithubRepos } from "../data/githubRepos";
 /* Slim pill between sections: "the landing page shows the story, the page
    holds the whole archive". Sits centered in the natural inter-section
    whitespace (negative top margin lands it inside the section-y gap). */
-function DeepLink({ to, extra, label, tint = "#818cf8" }) {
+function DeepLink({ to, extra, label, tint = "#4ade80" }) {
   return (
     <Reveal className="container-x relative z-10 -mt-8 md:-mt-10">
       <div className="flex justify-center">
@@ -85,7 +85,7 @@ function FeaturedWork() {
         <SectionHeader
           index="03"
           icon={Rocket}
-          tint="#f472b6"
+          tint="#5eead4"
           label="Projects"
           title="The builds I'd show first."
           accent={["first."]}
@@ -144,7 +144,7 @@ function ServiceTile({ service: s }) {
     >
       <div className="flex items-center justify-between gap-2">
         <span
-          className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
+          className="ico-tile w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
           style={{ background: `${s.tint}14`, border: `1px solid ${s.tint}35`, color: s.tint }}
         >
           <Icon size={18} strokeWidth={2} aria-hidden="true" />
@@ -180,7 +180,7 @@ function ServicesTeaser() {
         <SectionHeader
           index="06"
           icon={Briefcase}
-          tint="#fbbf24"
+          tint="#a3e635"
           label="Services"
           title="Like the work? Book it."
           accent={["Book"]}
@@ -222,11 +222,11 @@ export default function Home() {
 
       {/* 01 — About, inline as before; the /about page adds the operating principles */}
       <About />
-      <DeepLink to="/about" extra="About — extended" label="The full story & how I work" tint="#818cf8" />
+      <DeepLink to="/about" extra="About — extended" label="The full story & how I work" tint="#4ade80" />
 
       {/* 02 — Skills, inline; the /skills page adds the toolkit → product map */}
       <Skills />
-      <DeepLink to="/skills" extra="Skills — extended" label="Every tool, in numbers" tint="#22d3ee" />
+      <DeepLink to="/skills" extra="Skills — extended" label="Every tool, in numbers" tint="#2dd4bf" />
 
       {/* 03 — Projects: the four admin-featured builds */}
       <FeaturedWork />

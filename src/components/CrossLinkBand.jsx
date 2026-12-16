@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "./motion/Reveal";
 
@@ -14,7 +15,7 @@ export default function CrossLinkBand({
   text,
   primary,
   ghost,
-  tint = "#fbbf24",
+  tint = "#a3e635",
 }) {
   return (
     <section className="section-y relative" aria-label="Next step">
@@ -44,9 +45,7 @@ export default function CrossLinkBand({
                     className="btn-primary px-5 py-3 rounded-xl font-display font-semibold text-sm inline-flex items-center gap-2 group glow-on-hover"
                   >
                     {primary.label}
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:translate-x-1" aria-hidden="true">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
+                    <ArrowRight size={14} strokeWidth={2.5} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 )}
                 {ghost && (

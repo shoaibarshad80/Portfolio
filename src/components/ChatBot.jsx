@@ -1,3 +1,4 @@
+import { BotMessageSquare, Send, X } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { getChatbotResponse, getSuggestedQuestions, getPortfolioName, isSmallTalk } from "../utils/chatbotLogic";
 import { askAI } from "../utils/aiChat";
@@ -158,12 +159,7 @@ export default function ChatBot({ isOpen, onClose }) {
           <div className="chatbot-header-content">
             <div className="chatbot-header-title-section">
               <div className="chatbot-avatar" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a9.96 9.96 0 0 1-4.887-1.28L2 22l1.28-5.113A9.96 9.96 0 0 1 2 12 10 10 0 0 1 12 2z" />
-                  <circle cx="9" cy="11" r="1" fill="currentColor" stroke="none" />
-                  <circle cx="15" cy="11" r="1" fill="currentColor" stroke="none" />
-                  <path d="M9.5 14.5c1 .6 4 .6 5 0" strokeWidth="1.5" />
-                </svg>
+                <BotMessageSquare size={20} strokeWidth={2} aria-hidden="true" />
               </div>
               <div>
                 <h3 className="chatbot-title">Portfolio Assistant</h3>
@@ -174,7 +170,7 @@ export default function ChatBot({ isOpen, onClose }) {
               </div>
             </div>
             <button className="chatbot-close-btn" onClick={onClose} title="Close chat" aria-label="Close chat">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              <X size={14} strokeWidth={2.5} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -265,7 +261,7 @@ export default function ChatBot({ isOpen, onClose }) {
               title={isLoading ? "Queued — the assistant will reply in order" : "Send message"}
               aria-label="Send message"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <Send size={15} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
         </div>

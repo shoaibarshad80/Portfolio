@@ -13,12 +13,12 @@ import { EASE_OUT } from "./motion/ease";
 /* v23 — six-hue category coding: each group owns a color (badge tint,
    header text, divider wash) instead of the old indigo/cyan monocolor */
 const categoryMeta = {
-  Frontend: { icon: "code", color: "#22d3ee" },
+  Frontend: { icon: "code", color: "#2dd4bf" },
   Backend: { icon: "server", color: "#34d399" },
-  Databases: { icon: "database", color: "#fbbf24" },
-  Languages: { icon: "binary", color: "#a78bfa" },
-  Tools: { icon: "wrench", color: "#f472b6" },
-  "Soft Skills": { icon: "handshake", color: "#60a5fa" },
+  Databases: { icon: "database", color: "#a3e635" },
+  Languages: { icon: "binary", color: "#6ee7b7" },
+  Tools: { icon: "wrench", color: "#5eead4" },
+  "Soft Skills": { icon: "handshake", color: "#86efac" },
 };
 
 /* Real proficiency numbers — the site's own historical "Core proficiencies"
@@ -183,7 +183,7 @@ function SkillGroups({ skills }) {
       viewport={{ once: true, amount: 0.2 }}
     >
       {Object.entries(skills).map(([cat, items], gi) => {
-        const meta = categoryMeta[cat] || { icon: "boxes", color: "#818cf8" };
+        const meta = categoryMeta[cat] || { icon: "boxes", color: "#4ade80" };
         return (
           <motion.div
             key={cat}
@@ -259,7 +259,7 @@ export default function Skills() {
         <SectionHeader
           index="02"
           icon={Code2}
-          tint="#22d3ee"
+          tint="#2dd4bf"
           label="Skills"
           title="Technologies I build with."
           accent={["build", "with"]}

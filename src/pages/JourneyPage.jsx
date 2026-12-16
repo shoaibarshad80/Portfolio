@@ -10,7 +10,7 @@ import usePageSEO from "../hooks/usePageSEO";
 const NEXT = [
   {
     Icon: GraduationCap,
-    tint: "#818cf8",
+    tint: "#4ade80",
     title: "Finish the degree strong",
     desc: "Final years of the BS in Software Engineering at Riphah International University — keeping the 4.0 CGPA while shipping client work on the side.",
   },
@@ -22,7 +22,7 @@ const NEXT = [
   },
   {
     Icon: GitBranch,
-    tint: "#22d3ee",
+    tint: "#2dd4bf",
     title: "Contribute & document",
     desc: "More open-source contributions and written breakdowns of these builds — the same notes that power this site's case studies and the AI assistant.",
   },
@@ -59,7 +59,7 @@ export default function JourneyPage() {
               <Reveal key={title} delay={0.06 * i} className="h-full">
                 <article className="h-full rounded-2xl border border-border-subtle bg-bg-card p-6 transition-all duration-300 hover:-translate-y-1">
                   <span
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border mb-4"
+                    className="ico-tile flex h-11 w-11 items-center justify-center rounded-xl border mb-4"
                     style={{ color: tint, borderColor: `${tint}38`, background: `${tint}12` }}
                     aria-hidden="true"
                   >
@@ -80,7 +80,7 @@ export default function JourneyPage() {
         text="Every past milestone ended in something shipped. Book a service and your project becomes the next entry on this timeline."
         primary={{ to: "/services", label: "Book a service" }}
         ghost={{ to: "/contact", label: "Just talk first" }}
-        tint="#fbbf24"
+        tint="#a3e635"
       />
 
       <PageNextNav current="journey" />

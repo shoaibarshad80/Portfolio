@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
  * — Zero dependencies; pauses off-screen / on hidden tab; static frame for
  *   prefers-reduced-motion; DPR capped at 2 and count scales with viewport.
  */
-const PALETTE = ["129,140,248", "165,180,252", "34,211,238"]; // indigo-400, indigo-300, cyan-400
+const PALETTE = ["74,222,128", "165,180,252", "45,212,191"]; // indigo-400, indigo-300, cyan-400
 const LINK_DIST = 130;
 const MOUSE_RADIUS = 120;
 const MOUSE_LINK_DIST = 150;

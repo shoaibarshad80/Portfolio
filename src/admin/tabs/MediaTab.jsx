@@ -216,7 +216,7 @@ export default function MediaTab({ content, saveContent, notify }) {
               step="0.05"
               value={Number(draft.scrim) || 0}
               onChange={(e) => set("scrim", Number(e.target.value))}
-              className="w-full accent-[#818cf8] mt-2"
+              className="w-full accent-[#4ade80] mt-2"
               aria-label="Dark overlay strength"
             />
             <div className="flex flex-wrap gap-6 mt-4">
@@ -331,7 +331,7 @@ function HeroPreview({ draft }) {
   const poster = useLocalMediaSrc(draft.poster);
   const image = useLocalMediaSrc(draft.image);
   return (
-    <div className="relative aspect-video rounded-xl overflow-hidden border border-border-subtle bg-[#05060f]">
+    <div className="relative aspect-video rounded-xl overflow-hidden border border-border-subtle bg-[#040605]">
       {draft.enabled ? (
         <>
           {draft.type === "video" ? (

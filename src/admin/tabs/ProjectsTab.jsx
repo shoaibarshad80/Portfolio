@@ -23,7 +23,7 @@ const blank = (num) => ({
   badge: "",
   live: "",
   github: "",
-  accentHex: "#818cf8",
+  accentHex: "#4ade80",
   stack: [],
   features: [],
   details: [],
@@ -111,7 +111,7 @@ export default function ProjectsTab({ content, saveContent, notify }) {
           {projects.map((p, i) => (
             <div key={p.id} className="rounded-xl bg-bg-primary border border-border-subtle">
               <div className="flex items-center gap-3 p-4">
-                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: p.accentHex || "#818cf8" }} aria-hidden="true" />
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: p.accentHex || "#4ade80" }} aria-hidden="true" />
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-medium text-sm text-text-primary truncate">{p.title}</div>
                   <div className="font-mono text-[10px] text-text-muted truncate">{p.subtitle || p.tagline || "—"}</div>
@@ -203,7 +203,7 @@ function ProjectEditor({ project, onChange, onAutoSave, notify, onDuplicate, onD
         <TextInput label="Number label" value={p.num || ""} onChange={(e) => set("num", e.target.value)} placeholder="01" />
         <TextInput label="Live URL" value={p.live || ""} onChange={(e) => set("live", e.target.value)} placeholder="https://…" />
         <TextInput label="GitHub URL" value={p.github || ""} onChange={(e) => set("github", e.target.value)} placeholder="https://github.com/…" />
-        <TextInput label="Accent color (hex)" value={p.accentHex || ""} onChange={(e) => set("accentHex", e.target.value)} placeholder="#818cf8" />
+        <TextInput label="Accent color (hex)" value={p.accentHex || ""} onChange={(e) => set("accentHex", e.target.value)} placeholder="#4ade80" />
       </div>
 
       {/* v29: landing-page curation — the Home featured strip reads this flag */}

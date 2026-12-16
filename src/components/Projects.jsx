@@ -1,6 +1,7 @@
+import { BrandGitHub } from "./icons/BrandIcons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Rocket } from "lucide-react";
+import { ArrowRight, CircleCheckBig, ExternalLink, GitBranch, Pin, Rocket, Search, Star, X } from "lucide-react";
 import { usePortfolio } from "../hooks/usePortfolio";
 import { useGithubRepos } from "../hooks/useGithubRepos";
 import useSiteSettings from "../hooks/useSiteSettings";
@@ -164,7 +165,7 @@ export function CaseStudyModal({ project, onClose }) {
             </div>
           </div>
           <button onClick={onClose} aria-label="Close case study" className="w-9 h-9 flex-shrink-0 rounded-lg bg-bg-hover flex items-center justify-center text-text-muted hover:text-text-primary hover:border hover:border-border-bright transition-colors">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            <X size={14} strokeWidth={2.5} aria-hidden="true" />
           </button>
         </div>
 
@@ -224,11 +225,11 @@ export function CaseStudyModal({ project, onClose }) {
               <div className="rounded-xl border border-border-subtle bg-bg-secondary px-4 py-3.5">
                 <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] text-text-secondary">
                   <span className="flex items-center gap-1.5">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <Star size={12} strokeWidth={2} aria-hidden="true" />
                     {project.ghMeta.stars} stars
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                    <GitBranch size={12} strokeWidth={2} aria-hidden="true" />
                     {project.ghMeta.forks} forks
                   </span>
                   <span className="flex items-center gap-1.5">
@@ -281,7 +282,7 @@ export function CaseStudyModal({ project, onClose }) {
                 <ul className="space-y-2.5">
                   {cs.outcome.map((item, i) => (
                     <li key={i} className="flex items-start gap-3 font-body text-sm text-text-secondary leading-relaxed">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={project.accentHex} strokeWidth="2.5" className="mt-0.5 flex-shrink-0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      <CircleCheckBig size={15} strokeWidth={2.5} className="mt-0.5 flex-shrink-0" aria-hidden="true" />
                       {item}
                     </li>
                   ))}
@@ -329,14 +330,14 @@ export function CaseStudyModal({ project, onClose }) {
             {project.live && (
               <a href={project.live} target="_blank" rel="noreferrer"
                 className="btn-primary px-5 py-2.5 rounded-xl text-sm font-display font-medium flex items-center gap-2 group glow-on-hover">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-hover:scale-110"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <ExternalLink size={14} strokeWidth={2} className="transition-transform group-hover:scale-110" aria-hidden="true" />
                 Visit Live Site
               </a>
             )}
             {project.github && (
               <a href={project.github} target="_blank" rel="noreferrer"
                 className={`${project.live ? "btn-ghost" : "btn-primary"} px-5 py-2.5 rounded-xl text-sm font-display font-medium flex items-center gap-2 group glow-on-hover`}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="transition-transform group-hover:scale-110"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <BrandGitHub size={14} className="transition-transform group-hover:scale-110" />
                 View Source
               </a>
             )}
@@ -390,7 +391,7 @@ export function ProjectCard({ project, onClick, index }) {
           {/* v34 — admin pin: pinned builds float to the top of the archive */}
           {project.pinned && (
             <span data-pinned="true" className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-amber-300 leading-none" title="Pinned from the admin panel">
-              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 17v5" /><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1" /></svg>
+              <Pin size={9} strokeWidth={2.5} aria-hidden="true" />
               Pinned
             </span>
           )}
@@ -459,7 +460,7 @@ export function ProjectCard({ project, onClick, index }) {
           style={{ color: project.accentHex, border: `1px solid ${project.accentHex}55`, background: `${project.accentHex}12` }}
         >
           {project.caseStudy ? "Case Study" : "Details"}
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <ArrowRight size={10} strokeWidth={2.5} aria-hidden="true" />
         </button>
         {project.live && (
           <a
@@ -470,7 +471,7 @@ export function ProjectCard({ project, onClick, index }) {
             aria-label={`Visit ${project.title} live site`}
             className="hit-expand font-mono text-[10px] px-3.5 py-2.5 min-h-[38px] rounded-lg border border-border-mid text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/50 transition-colors duration-300 flex items-center gap-1.5"
           >
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <ExternalLink size={10} strokeWidth={2} aria-hidden="true" />
             Live
           </a>
         )}
@@ -483,7 +484,7 @@ export function ProjectCard({ project, onClick, index }) {
             aria-label={`View ${project.title} source on GitHub`}
             className="hit-expand font-mono text-[10px] px-3.5 py-2.5 min-h-[38px] rounded-lg border border-border-mid text-text-secondary hover:text-accent-indigo hover:border-accent-indigo/50 transition-colors duration-300 flex items-center gap-1.5"
           >
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <BrandGitHub size={11} />
             Code
           </a>
         )}
@@ -565,7 +566,7 @@ export default function Projects() {
           <SectionHeader
             index="03"
             icon={Rocket}
-            tint="#f472b6"
+            tint="#5eead4"
             label="Projects"
             title="Work that ships."
             accent={["ships"]}
@@ -575,10 +576,7 @@ export default function Projects() {
           {/* Search + Filter */}
           <div className="animate-on-scroll mb-8 space-y-3" style={{ transitionDelay: "0.12s" }}>
             <div className="relative">
-              <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
+              <Search size={16} strokeWidth={2} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
               <input
                 type="search"
                 value={query}
@@ -593,7 +591,7 @@ export default function Projects() {
                   aria-label="Clear search"
                   className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-bg-hover transition-colors"
                 >
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  <X size={12} strokeWidth={2.5} aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -641,7 +639,7 @@ export default function Projects() {
             {/* v32 — GitHub sync status, same honesty contract as the
                 GitHubActivity feed (stale data is never passed off as live) */}
             <div className="font-mono text-[10px] text-text-muted flex items-center gap-1.5" data-testid="gh-sync-note">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+              <BrandGitHub size={11} />
               {stale
                 ? "GitHub archive — showing last synced data (API rate-limited right now)"
                 : "GitHub archive — synced live from github.com/shoaibarshad80 · cached 30 min"}

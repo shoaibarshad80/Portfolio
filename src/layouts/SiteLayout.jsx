@@ -7,8 +7,8 @@ import ChatButton from "../components/ChatButton";
 import CommandPalette from "../components/CommandPalette";
 import ScrollProgress from "../components/ScrollProgress";
 import BackToTop from "../components/BackToTop";
-import Preloader from "../components/Preloader";
-import Cursor from "../components/Cursor";
+import Splash from "../components/Splash";
+import { CardSpotlight, RouteCurtain } from "../components/motion/Ambience";
 import useLenis, { getLenis } from "../hooks/useLenis";
 import useTheme from "../hooks/useTheme";
 import useSiteSettings from "../hooks/useSiteSettings";
@@ -98,10 +98,12 @@ export default function SiteLayout() {
       <div className="relative">
         <a href="#main" className="skip-link">Skip to content</a>
         <div className="noise-overlay" />
-        {settings.showPreloader === false ? <ReadyBroadcast /> : <Preloader />}
+        <div className="ambient-orbs" aria-hidden="true"><i /><i /><i /></div>
+        {settings.showPreloader === false ? <ReadyBroadcast /> : <Splash />}
         <RevealFallback />
         <ScrollToTop />
-        {settings.showCursor !== false && <Cursor />}
+        <CardSpotlight />
+        <RouteCurtain />
         {settings.showScrollProgress !== false && <ScrollProgress />}
         <Navbar theme={theme} onToggleTheme={toggle} />
         {/* Keyed by pathname: each page fades in as a fresh mount; footer

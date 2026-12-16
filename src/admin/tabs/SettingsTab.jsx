@@ -61,8 +61,7 @@ function SiteSettingsPanel({ content, saveContent }) {
   };
 
   const toggles = [
-    ["showPreloader", "Loading intro", "The cinematic name/photo intro on first visit."],
-    ["showCursor", "Custom cursor", "Glow cursor + comet trail (desktop pointers only)."],
+    ["showPreloader", "Loading intro", "The robot \"Welcome\" splash on every page load."],
     ["showScrollProgress", "Scroll progress bar", "Thin gradient bar under the nav."],
     ["showBackToTop", "Back-to-top button", "Floating button after scrolling down."],
     ["showChatbot", "AI chatbot", "The floating GLM assistant + its command palette action."],

@@ -1,151 +1,151 @@
-/* ==================== FLOATING ACTIONS STACK — dark luxury ==================== */
-
-/* v25 — hide while scrolling down so the buttons never sit over real
-   content (mobile form fields, timeline cards, body text).
-   Transform-only → stays on the compositor, no jank. */
+/* ── Floating action dock (WhatsApp + AI assistant) ─────────────────────── */
 .fab-stack {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-}
-.fab-stack-hidden {
-  transform: translateY(calc(100% + 36px));
-  opacity: 0;
-}
-.fab-stack-hidden .chat-button,
-.fab-stack-hidden .whatsapp-float-button { pointer-events: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .fab-stack { transition: opacity 0.2s ease; }
-  .fab-stack-hidden { transform: none; }
-}
-
-.chat-button {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(129, 140, 248, 0.35);
-  cursor: pointer;
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.22);
-  background: rgba(13, 13, 21, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #818cf8;
-  padding: 0;
-  position: relative;
-  overflow: hidden;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+@media (min-width: 640px) {
+  .fab-stack { right: calc(1.5rem + env(safe-area-inset-right, 0px)); bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
-.chat-button::after {
-  content: '';
+.fab {
+  --fab: 56px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--fab);
+  height: var(--fab);
+  border-radius: 9999px;
+  pointer-events: auto;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  /* entrance: waits for the preloader (html.is-ready), then springs in */
+  opacity: 0;
+  transform: translateY(18px) scale(0.6);
+}
+html.is-ready .fab { animation: fabIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: calc(0.5s + var(--i, 0) * 0.12s); }
+@keyframes fabIn { to { opacity: 1; transform: none; } }
+
+.fab:hover { translate: 0 -3px; scale: 1.06; }
+.fab:active { scale: 0.94; transition-duration: 0.12s; }
+.fab:focus-visible { outline: 2px solid #4ade80; outline-offset: 3px; }
+
+.fab-icon { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; }
+.fab-glyph { grid-area: 1 / 1; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease; }
+
+/* AI assistant: green glass orb with a conic glow ring */
+.fab-chat { color: #04130a; }
+.fab-chat .fab-icon {
+  background: radial-gradient(120% 120% at 30% 20%, #bbf7d0 0%, #4ade80 45%, #16a34a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -6px 14px rgba(4, 19, 10, 0.25);
+}
+.fab-chat::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--fab-a, 0deg), #4ade80, #2dd4bf, transparent 40%, #4ade80 70%, #86efac);
+  filter: blur(6px);
+  opacity: 0.75;
+  animation: fabSpin 4s linear infinite;
+}
+.fab-chat { box-shadow: 0 10px 30px -8px rgba(34, 197, 94, 0.65); }
+.fab-chat:hover { box-shadow: 0 16px 40px -8px rgba(34, 197, 94, 0.8); }
+.fab-chat:hover .fab-glyph-open { transform: rotate(-8deg) scale(1.08); }
+.fab-glyph-close { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+.fab-chat.is-active .fab-glyph-open { opacity: 0; transform: rotate(90deg) scale(0.4); }
+.fab-chat.is-active .fab-glyph-close { opacity: 1; transform: none; }
+.fab-chat.is-active::before { animation-play-state: paused; opacity: 0.4; }
+
+@property --fab-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes fabSpin { to { --fab-a: 360deg; } }
+
+/* "new" dot — gentle ping until first open */
+.fab-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #f97316;
+  border: 2px solid rgb(var(--bg-primary));
+}
+.fab-dot::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: #f97316; animation: fabPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes fabPing { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+
+/* WhatsApp: dark glass disc, brand-green mark, breathing halo */
+.fab-wa { --fab: 52px; color: #25d366; }
+.fab-wa .fab-icon {
+  background: linear-gradient(160deg, rgba(22, 30, 25, 0.92), rgba(8, 12, 10, 0.92));
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.fab-wa::after {
+  content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, rgba(129, 140, 248, 0.16), transparent 70%);
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  animation: fabBreathe 2.8s ease-out infinite;
+}
+@keyframes fabBreathe { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); } }
+.fab-wa { box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.7); }
+.fab-wa:hover { box-shadow: 0 14px 34px -10px rgba(37, 211, 102, 0.55); }
+.fab-wa:hover .fab-icon { background: #25d366; border-color: #25d366; }
+.fab-wa:hover .fab-glyph { color: #fff; transform: rotate(-10deg) scale(1.05); }
+.fab-wa .fab-icon, .fab-wa .fab-glyph { transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* slide-out label (pointer devices + keyboard focus) */
+.fab-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgb(var(--text-primary));
+  background: rgba(10, 14, 12, 0.9);
+  border: 1px solid rgb(var(--border-mid));
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transform: translate(8px, -50%);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-.chat-button:hover::after { opacity: 1; }
-
-.chat-button:hover {
-  transform: scale(1.08) translateY(-2px);
-  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
-  border-color: rgba(129, 140, 248, 0.6);
-  color: #a5b4fc;
+@media (hover: hover) {
+  .fab:hover .fab-label { opacity: 1; transform: translate(0, -50%); }
 }
+.fab:focus-visible .fab-label { opacity: 1; transform: translate(0, -50%); }
 
-.chat-button:active { transform: scale(0.95); }
-
-/* Active open state — cyan glow */
-.chat-button-active {
-  background: rgba(34, 211, 238, 0.12) !important;
-  border-color: rgba(34, 211, 238, 0.6) !important;
-  color: #22d3ee !important;
-  box-shadow: 0 8px 32px rgba(34, 211, 238, 0.3) !important;
-}
-
-.chat-button-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s ease;
-}
-
-.chat-button:hover .chat-button-icon { transform: scale(1.1); }
-
-/* WhatsApp floating button (brand green kept — it's the platform color) */
-.whatsapp-float-button {
-  width: 60px;
-  height: 60px;
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.22);
-  border: 1.5px solid rgba(37, 211, 102, 0.35);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  background: rgba(13, 13, 21, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.whatsapp-float-button:hover {
-  transform: scale(1.08) translateY(-2px);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
-  border-color: rgba(37, 211, 102, 0.6);
-}
-
-.whatsapp-float-button:active { transform: scale(0.95); }
-
-/* Animations */
-@keyframes actionSlideIn {
-  from { opacity: 0; transform: translateY(30px) scale(0.8); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.chat-button {
-  animation: actionSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.whatsapp-float-button {
-  animation: actionSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  animation-delay: 0.1s;
-}
-
-/* Mobile responsive */
+/* while chat panel is open on phones the panel covers the dock: keep only close */
 @media (max-width: 640px) {
-  .chat-button,
-  .whatsapp-float-button {
-    width: 52px;
-    height: 52px;
-  }
+  .fab { --fab: 52px; }
+  .fab-wa { --fab: 48px; }
+  .fab-stack.is-chat-open .fab-wa { opacity: 0; pointer-events: none; }
 }
 
-/* ─── Light theme — v27: FABs become light glass instead of dark orbs ───── */
-[data-theme="light"] .chat-button {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(99, 102, 241, 0.38);
-  color: #4f46e5;
-  box-shadow: 0 8px 28px rgb(23 23 58 / 0.16);
-}
-[data-theme="light"] .chat-button::after {
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 70%);
-}
-[data-theme="light"] .chat-button:hover {
-  color: #4338ca;
-  border-color: rgba(99, 102, 241, 0.6);
-  box-shadow: 0 12px 28px rgb(23 23 58 / 0.2);
-}
-[data-theme="light"] .chat-button-active {
-  background: rgba(8, 145, 178, 0.1) !important;
-  border-color: rgba(8, 145, 178, 0.55) !important;
-  color: #0891b2 !important;
-  box-shadow: 0 8px 28px rgba(8, 145, 178, 0.24) !important;
-}
-[data-theme="light"] .whatsapp-float-button {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(37, 211, 102, 0.5);
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.24);
-}
-[data-theme="light"] .whatsapp-float-button:hover {
-  border-color: rgba(37, 211, 102, 0.75);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.32);
+[data-theme="light"] .fab-wa .fab-icon { background: rgba(255, 255, 255, 0.95); border-color: rgba(37, 211, 102, 0.45); }
+[data-theme="light"] .fab-wa { box-shadow: 0 10px 26px -10px rgba(15, 40, 25, 0.35); }
+[data-theme="light"] .fab-label { background: rgba(255, 255, 255, 0.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fab, html.is-ready .fab { animation: none; opacity: 1; transform: none; }
+  .fab-chat::before, .fab-wa::after, .fab-dot::after { animation: none; }
 }

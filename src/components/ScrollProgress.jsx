@@ -48,7 +48,7 @@ export default function ScrollProgress() {
         style={{
           width: `${progress}%`,
           transition: "width 0.1s linear",
-          boxShadow: "0 0 12px rgba(129, 140, 248, 0.6)",
+          boxShadow: "0 0 12px rgba(74, 222, 128, 0.6)",
         }}
       />
     </div>
