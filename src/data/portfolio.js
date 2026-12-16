@@ -526,7 +526,7 @@ export const content = {
     {
       "id": "database",
       "icon": "database",
-      "tint": "#fbbf24",
+      "tint": "#a3e635",
       "title": "Database Design & SQL",
       "tagline": "Clean schemas, fast queries and backups you can actually restore.",
       "deliverables": [
@@ -541,7 +541,7 @@ export const content = {
     {
       "id": "landing",
       "icon": "rocket",
-      "tint": "#f472b6",
+      "tint": "#5eead4",
       "title": "Landing Pages & Portfolios",
       "tagline": "Fast, SEO-ready pages that load in under two seconds and look premium.",
       "deliverables": [

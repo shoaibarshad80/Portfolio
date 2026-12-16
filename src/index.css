@@ -512,7 +512,6 @@ input::placeholder, textarea::placeholder { color: rgb(var(--text-muted)); }
   .nav-shell { top: calc(12px + env(safe-area-inset-top, 0px)); }
 }
 /* Keep FABs out of the gesture bar on notched phones. */
-.fab-stack { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 
 /* Hit-area expander: adds invisible touch tolerance around small controls
    WITHOUT layout shift (pseudo-element extends the clickable box). Visual
@@ -1473,9 +1472,9 @@ html.theme-anim *::after {
   background: linear-gradient(
     100deg,
     transparent 8%,
-    rgba(232, 233, 255, 0.13) 42%,
+    rgba(236, 253, 243, 0.13) 42%,
     rgba(255, 255, 255, 0.22) 50%,
-    rgba(232, 233, 255, 0.13) 58%,
+    rgba(236, 253, 243, 0.13) 58%,
     transparent 92%
   );
   transform: translateX(-130%) skewX(-14deg);
@@ -3512,3 +3511,4 @@ body.menu-open .fab-stack {
 @media (prefers-reduced-motion: reduce) {
   .hero-clean-glow, #home .text-gradient-indigo { animation: none; }
 }
+

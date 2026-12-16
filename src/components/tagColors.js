@@ -18,5 +18,5 @@ export const TAG_GRADIENTS = {
   "Full-Stack": ["#22c55e", "#2dd4bf"],
   Internship: ["#f59e0b", "#f97316"],
   "Client Work": ["#2dd4bf", "#10b981"],
-  Next: ["#10b981", "#ec4899"],
+  Next: ["#10b981", "#2dd4bf"],
 };

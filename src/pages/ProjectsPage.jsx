@@ -51,7 +51,7 @@ export default function ProjectsPage() {
         text="The Services page turns these case studies into six bookable engagements — same stack, same working style, aimed at your project."
         primary={{ to: "/services", label: "Book a service" }}
         ghost={{ to: "/journey", label: "How I got here" }}
-        tint="#fbbf24"
+        tint="#a3e635"
       />
       <PageNextNav current="projects" />
     </div>

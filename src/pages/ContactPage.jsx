@@ -22,7 +22,7 @@ export default function ContactPage() {
         text="The Services page lists six bookable engagements with deliverables and timelines — the booking form lands straight in the same inbox this form feeds."
         primary={{ to: "/services", label: "Book a service directly" }}
         ghost={{ to: "/projects", label: "Review the work first" }}
-        tint="#fbbf24"
+        tint="#a3e635"
       />
 
       <PageNextNav current="contact" />
