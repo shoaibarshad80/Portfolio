@@ -135,7 +135,7 @@ export default function Contact() {
         <SectionHeader
           index="07"
           icon={Mail}
-          tint="#818cf8"
+          tint="#4ade80"
           label="Contact"
           title="Let's build something together."
           accent={["together."]}
@@ -286,7 +286,7 @@ export default function Contact() {
             )}
             {status === "fallback" && (
               <div role="status" className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
                 <p className="font-body text-sm text-accent-cyan">
                   Your email app should open in a moment. If nothing happens, email me directly at{" "}
                   <a href={`mailto:${personal.email}?subject=${encodeURIComponent("[Portfolio Contact] Hello")}`} className="underline">{personal.email}</a>
@@ -318,7 +318,7 @@ export default function Contact() {
               className="card-border-glow rounded-xl p-5 bg-bg-card flex items-center gap-4 group"
             >
               <div className="w-11 h-11 rounded-xl bg-accent-indigo/10 border border-accent-indigo/25 flex items-center justify-center flex-shrink-0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818cf8" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
               </div>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-semibold text-text-primary text-sm">Email Me</div>

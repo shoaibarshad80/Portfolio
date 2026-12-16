@@ -32,7 +32,7 @@ const BRAND = {
   whatsapp: "#25d366",
 };
 
-export const FALLBACK_BRAND = "#818cf8"; // site accent indigo
+export const FALLBACK_BRAND = "#4ade80"; // site accent green
 
 export function brandColorFor(slug) {
   return BRAND[slug] || FALLBACK_BRAND;

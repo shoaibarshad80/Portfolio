@@ -42,8 +42,8 @@ import SectionHeader from "./motion/SectionHeader";
    ────────────────────────────────────────────────────────────────────────── */
 
 const SPINE_STOPS = [0, 0.34, 0.67, 1];
-const SPINE_RGB = ["rgb(99,102,241)", "rgb(168,85,247)", "rgb(34,211,238)", "rgb(52,211,153)"];
-const SPINE_HALO = ["rgba(99,102,241,0.4)", "rgba(168,85,247,0.4)", "rgba(34,211,238,0.4)", "rgba(52,211,153,0.4)"];
+const SPINE_RGB = ["rgb(34,197,94)", "rgb(168,85,247)", "rgb(45,212,191)", "rgb(52,211,153)"];
+const SPINE_HALO = ["rgba(34,197,94,0.4)", "rgba(168,85,247,0.4)", "rgba(45,212,191,0.4)", "rgba(52,211,153,0.4)"];
 
 /* One timeline row: node + connector + card, all scrubbed by scroll. */
 function JourneyRow({ step, index, reduced, onActive, registerRow }) {
@@ -67,7 +67,7 @@ function JourneyRow({ step, index, reduced, onActive, registerRow }) {
   useMotionValueEvent(smooth, "change", (v) => onActive(index, v));
 
   const dir = index % 2 === 0 ? "left" : "right";
-  const nc = TAG_COLORS[step.tag] || "#818cf8";
+  const nc = TAG_COLORS[step.tag] || "#4ade80";
 
   // card materialization — two-way scrubbed
   const x = useTransform(smooth, [0, 1], [reduced ? 0 : dir === "left" ? -52 : 52, 0]);
@@ -247,8 +247,8 @@ export default function Journey() {
                 scaleY: reduced ? 1 : scaleY,
                 /* v24.1 chromatic spine — indigo → violet → cyan → emerald;
                    v27 — the glow tint follows the traveling tip */
-                background: "linear-gradient(to bottom, #6366f1, #a855f7 32%, #22d3ee 66%, #34d399)",
-                boxShadow: reduced ? "0 0 12px rgba(129, 140, 248, 0.5)" : spineGlow,
+                background: "linear-gradient(to bottom, #22c55e, #a855f7 32%, #2dd4bf 66%, #34d399)",
+                boxShadow: reduced ? "0 0 12px rgba(74, 222, 128, 0.5)" : spineGlow,
               }}
             />
           </div>
@@ -279,7 +279,7 @@ export default function Journey() {
       {steps.length > 1 && (
         <nav className="jy-rail" aria-label="Journey milestones">
           {steps.map((s, i) => {
-            const rc = TAG_COLORS[s.tag] || "#818cf8";
+            const rc = TAG_COLORS[s.tag] || "#4ade80";
             return (
               <button
                 key={`${s.year}-${i}`}

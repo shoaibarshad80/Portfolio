@@ -158,7 +158,7 @@ export default function ReposPanel({ content, saveContent }) {
           return (
             <div key={name} className={`rounded-xl bg-bg-primary border p-3 ${isHidden ? "border-red-500/20 opacity-70" : "border-border-subtle"}`}>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: LANG_HEX[lang] || "#818cf8" }} aria-hidden="true" />
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: LANG_HEX[lang] || "#4ade80" }} aria-hidden="true" />
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-medium text-sm text-text-primary truncate">
                     {ov.title?.trim() || name}

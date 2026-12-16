@@ -10,7 +10,7 @@ import usePageSEO from "../hooks/usePageSEO";
 const NEXT = [
   {
     Icon: GraduationCap,
-    tint: "#818cf8",
+    tint: "#4ade80",
     title: "Finish the degree strong",
     desc: "Final years of the BS in Software Engineering at Riphah International University — keeping the 4.0 CGPA while shipping client work on the side.",
   },
@@ -22,7 +22,7 @@ const NEXT = [
   },
   {
     Icon: GitBranch,
-    tint: "#22d3ee",
+    tint: "#2dd4bf",
     title: "Contribute & document",
     desc: "More open-source contributions and written breakdowns of these builds — the same notes that power this site's case studies and the AI assistant.",
   },

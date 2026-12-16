@@ -36,7 +36,7 @@ export default function About() {
         <SectionHeader
           index="01"
           icon={User}
-          tint="#818cf8"
+          tint="#4ade80"
           label="About"
           title="Building software that actually ships."
           accent={["actually", "ships"]}
@@ -137,7 +137,7 @@ export default function About() {
         <div className="animate-on-scroll mt-10 lg:mt-12 max-w-3xl mx-auto">
           <div className="flex items-center gap-3 mb-4">
             <span className="font-mono text-[10px] text-accent-cyan/70 uppercase tracking-[0.18em]">Interactive</span>
-            <div className="h-px flex-1 max-w-24" style={{ background: "linear-gradient(to right, rgba(34,211,238,0.4), transparent)" }} />
+            <div className="h-px flex-1 max-w-24" style={{ background: "linear-gradient(to right, rgba(45,212,191,0.4), transparent)" }} />
           </div>
           <p className="font-body text-text-secondary text-sm mb-4 max-w-xl">
             Prefer CLIs to contact forms? Query my portfolio like a terminal — try

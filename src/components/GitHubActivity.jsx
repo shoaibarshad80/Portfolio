@@ -39,7 +39,7 @@ const LANG_COLORS = {
   Shell: "#89e051", Dart: "#00B4AB", PHP: "#4F5D95", SQL: "#e38c00",
 };
 // Restrained palette fallback for unknown languages
-const FALLBACK_COLORS = ["#818cf8", "#22d3ee", "#a5b4fc", "#67e8f9", "#6366f1"];
+const FALLBACK_COLORS = ["#4ade80", "#2dd4bf", "#86efac", "#5eead4", "#22c55e"];
 
 function timeAgo(iso) {
   const s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);

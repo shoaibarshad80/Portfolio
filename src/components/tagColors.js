@@ -4,19 +4,19 @@
    exports alongside components. */
 
 export const TAG_COLORS = {
-  Education: "#6366f1",
-  Desktop: "#0ea5e9",
-  "Full-Stack": "#6366f1",
+  Education: "#22c55e",
+  Desktop: "#10b981",
+  "Full-Stack": "#22c55e",
   Internship: "#f59e0b",
-  "Client Work": "#22d3ee",
-  Next: "#8b5cf6",
+  "Client Work": "#2dd4bf",
+  Next: "#10b981",
 };
 
 export const TAG_GRADIENTS = {
-  Education: ["#6366f1", "#8b5cf6"],
-  Desktop: ["#0ea5e9", "#22d3ee"],
-  "Full-Stack": ["#6366f1", "#22d3ee"],
+  Education: ["#22c55e", "#10b981"],
+  Desktop: ["#10b981", "#2dd4bf"],
+  "Full-Stack": ["#22c55e", "#2dd4bf"],
   Internship: ["#f59e0b", "#f97316"],
-  "Client Work": ["#22d3ee", "#10b981"],
-  Next: ["#8b5cf6", "#ec4899"],
+  "Client Work": ["#2dd4bf", "#10b981"],
+  Next: ["#10b981", "#ec4899"],
 };

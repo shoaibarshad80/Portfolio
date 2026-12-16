@@ -29,7 +29,7 @@ export default function useTheme() {
     root.style.colorScheme = theme;
     // Keep BOTH media-scoped theme-color metas in sync — the browser picks
     // per system preference, so we overwrite both to the active color
-    const hex = theme === "dark" ? "#07070B" : "#F5F6FA";
+    const hex = theme === "dark" ? "#060807" : "#F5F6FA";
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", hex));
     try {
       localStorage.setItem(KEY, theme);

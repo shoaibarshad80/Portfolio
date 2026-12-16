@@ -24,7 +24,7 @@ const titleV = {
 export default function SectionHeader({
   index,
   icon: Icon,
-  tint = "#818cf8",
+  tint = "#4ade80",
   label,
   title,
   accent = [],

@@ -33,7 +33,7 @@ import { mapGithubRepos } from "../data/githubRepos";
 /* Slim pill between sections: "the landing page shows the story, the page
    holds the whole archive". Sits centered in the natural inter-section
    whitespace (negative top margin lands it inside the section-y gap). */
-function DeepLink({ to, extra, label, tint = "#818cf8" }) {
+function DeepLink({ to, extra, label, tint = "#4ade80" }) {
   return (
     <Reveal className="container-x relative z-10 -mt-8 md:-mt-10">
       <div className="flex justify-center">
@@ -222,11 +222,11 @@ export default function Home() {
 
       {/* 01 — About, inline as before; the /about page adds the operating principles */}
       <About />
-      <DeepLink to="/about" extra="About — extended" label="The full story & how I work" tint="#818cf8" />
+      <DeepLink to="/about" extra="About — extended" label="The full story & how I work" tint="#4ade80" />
 
       {/* 02 — Skills, inline; the /skills page adds the toolkit → product map */}
       <Skills />
-      <DeepLink to="/skills" extra="Skills — extended" label="Every tool, in numbers" tint="#22d3ee" />
+      <DeepLink to="/skills" extra="Skills — extended" label="Every tool, in numbers" tint="#2dd4bf" />
 
       {/* 03 — Projects: the four admin-featured builds */}
       <FeaturedWork />

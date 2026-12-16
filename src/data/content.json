@@ -146,7 +146,7 @@
       ],
       "live": "https://farooqagensies.com/",
       "github": null,
-      "accentHex": "#818cf8",
+      "accentHex": "#4ade80",
       "badge": "Live · Client Project",
       "date": "May 2026",
       "screenshots": [
@@ -233,7 +233,7 @@
       ],
       "live": "https://spend-smart-expense-manager.vercel.app/",
       "github": "https://github.com/shoaibarshad80/Spend-Smart",
-      "accentHex": "#22d3ee",
+      "accentHex": "#2dd4bf",
       "badge": "Full Stack",
       "date": "Jan 2023",
       "screenshots": [
@@ -293,7 +293,7 @@
       ],
       "live": null,
       "github": "https://github.com/shoaibarshad80/E-Shop-Website",
-      "accentHex": "#a5b4fc",
+      "accentHex": "#86efac",
       "badge": "Frontend",
       "date": "Jan 2023",
       "screenshots": ["eshop-home.webp", "eshop-listing.webp"],
@@ -359,7 +359,7 @@
       ],
       "live": null,
       "github": "https://github.com/shoaibarshad80/School-Mangment-System-Mini-FYP-",
-      "accentHex": "#67e8f9",
+      "accentHex": "#5eead4",
       "badge": "Active Deployment",
       "date": "Jan 2022",
       "screenshots": [
@@ -478,7 +478,7 @@
     {
       "id": "web-app",
       "icon": "globe",
-      "tint": "#818cf8",
+      "tint": "#4ade80",
       "title": "Full-Stack Web Applications",
       "tagline": "React frontends on Firebase/Supabase backends — built, deployed and handed over running.",
       "deliverables": [
@@ -493,7 +493,7 @@
     {
       "id": "dashboard",
       "icon": "layout-dashboard",
-      "tint": "#22d3ee",
+      "tint": "#2dd4bf",
       "title": "Admin Dashboards & Business Tools",
       "tagline": "Role-based control panels that replace spreadsheets, registers and paperwork.",
       "deliverables": [
@@ -553,7 +553,7 @@
     {
       "id": "maintenance",
       "icon": "wrench",
-      "tint": "#a78bfa",
+      "tint": "#6ee7b7",
       "title": "Maintenance & Performance",
       "tagline": "Ongoing care for existing sites: fixes, speed work and content updates.",
       "deliverables": [

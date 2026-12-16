@@ -16,7 +16,7 @@ import { Award, BadgeCheck, ExternalLink, Fingerprint } from "lucide-react";
    was uploaded yet).
    ────────────────────────────────────────────────────────────────────────── */
 
-const TINT = "#a78bfa"; // certificates identity — violet, distinct from Skills cyan
+const TINT = "#6ee7b7"; // certificates identity — violet, distinct from Skills cyan
 
 export default function CertificatesPage() {
   const { certificates = [] } = usePortfolio();
@@ -117,7 +117,7 @@ function CertificateCard({ cert }) {
 
   return (
     <TiltCard className="h-full group">
-      <article className="h-full flex flex-col rounded-2xl border border-border-subtle bg-bg-card overflow-hidden transition-all duration-300 group-hover:border-[#a78bfa]/45 group-hover:shadow-[0_20px_50px_-24px_rgba(167,139,250,0.45)]">
+      <article className="h-full flex flex-col rounded-2xl border border-border-subtle bg-bg-card overflow-hidden transition-all duration-300 group-hover:border-[#6ee7b7]/45 group-hover:shadow-[0_20px_50px_-24px_rgba(110,231,183,0.45)]">
         {/* 4:3 visual — uploaded scan or designed placeholder; v37 specular
             shine sweep (.cert-shine::after) rides the TiltCard group hover */}
         <div className="cert-shine relative aspect-[4/3] overflow-hidden bg-[#0b0d18]">
@@ -133,7 +133,7 @@ function CertificateCard({ cert }) {
               <div
                 className="absolute inset-0"
                 style={{
-                  background: `radial-gradient(85% 70% at 22% 18%, ${TINT}1f, transparent 60%), radial-gradient(70% 65% at 82% 88%, rgba(34,211,238,0.10), transparent 55%)`,
+                  background: `radial-gradient(85% 70% at 22% 18%, ${TINT}1f, transparent 60%), radial-gradient(70% 65% at 82% 88%, rgba(45,212,191,0.10), transparent 55%)`,
                 }}
                 aria-hidden="true"
               />

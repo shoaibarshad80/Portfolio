@@ -17,8 +17,8 @@ import { motion, AnimatePresence } from "framer-motion";
 const LINES = ["SHOAIB".split(""), "ARSHAD.".split("")];
 const BOOT = [
   { at: 6, color: "#34d399", text: "initializing experience" },
-  { at: 40, color: "#818cf8", text: "loading projects + visuals" },
-  { at: 76, color: "#22d3ee", text: "rendering interface" },
+  { at: 40, color: "#4ade80", text: "loading projects + visuals" },
+  { at: 76, color: "#2dd4bf", text: "rendering interface" },
   { at: 92, color: "#c4b5fd", text: "brand identity online" },
 ];
 
@@ -133,9 +133,9 @@ export default function Preloader() {
               <svg className="pre-badge-ring" viewBox="0 0 96 96" aria-hidden="true">
                 <defs>
                   <linearGradient id="pre-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#818cf8" />
-                    <stop offset="55%" stopColor="#a78bfa" />
-                    <stop offset="100%" stopColor="#22d3ee" />
+                    <stop offset="0%" stopColor="#4ade80" />
+                    <stop offset="55%" stopColor="#6ee7b7" />
+                    <stop offset="100%" stopColor="#2dd4bf" />
                   </linearGradient>
                 </defs>
                 <circle className="pre-ring-track" cx="48" cy="48" r={RING_R} />

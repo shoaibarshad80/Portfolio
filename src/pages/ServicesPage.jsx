@@ -239,7 +239,7 @@ export default function ServicesPage() {
           <SectionHeader
             index="02"
             icon={Route}
-            tint="#22d3ee"
+            tint="#2dd4bf"
             label="Process"
             title="From brief to launch."
             accent={["launch."]}
@@ -268,7 +268,7 @@ export default function ServicesPage() {
           <SectionHeader
             index="03"
             icon={CalendarCheck}
-            tint="#818cf8"
+            tint="#4ade80"
             label="Booking"
             title="Book a service."
             accent={["Book"]}

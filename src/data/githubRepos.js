@@ -664,7 +664,7 @@ export function mapGithubRepos(rawRepos, curatedUrls) {
       badge: (r.stargazers_count || 0) > 0 ? `★ ${r.stargazers_count} · GitHub` : "GitHub",
       live: r.homepage || null,
       github: r.html_url,
-      accentHex: LANG_HEX[language] || "#818cf8",
+      accentHex: LANG_HEX[language] || "#4ade80",
       stack,
       features: [],
       details: [],

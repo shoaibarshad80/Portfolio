@@ -9,8 +9,8 @@ export default {
         mono: ["'JetBrains Mono'", "monospace"],
       },
       boxShadow: {
-        "glow-indigo": "0 0 24px -6px rgba(99, 102, 241, 0.5)",
-        "glow-cyan": "0 0 24px -6px rgba(34, 211, 238, 0.4)",
+        "glow-indigo": "0 0 24px -6px rgba(34, 197, 94, 0.5)",
+        "glow-cyan": "0 0 24px -6px rgba(45, 212, 191, 0.4)",
         "card": "0 16px 40px -16px rgba(0, 0, 0, 0.6)",
       },
       colors: {
@@ -21,11 +21,11 @@ export default {
           hover: "rgb(var(--bg-hover) / <alpha-value>)",
         },
         accent: {
-          indigo: "#818cf8",
-          indigoSoft: "#a5b4fc",
-          indigoDeep: "#6366f1",
-          cyan: "#22d3ee",
-          cyanSoft: "#67e8f9",
+          indigo: "#4ade80",
+          indigoSoft: "#86efac",
+          indigoDeep: "#22c55e",
+          cyan: "#2dd4bf",
+          cyanSoft: "#5eead4",
         },
         border: {
           subtle: "rgb(var(--border-subtle) / <alpha-value>)",

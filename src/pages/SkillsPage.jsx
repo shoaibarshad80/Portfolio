@@ -11,7 +11,7 @@ import usePageSEO from "../hooks/usePageSEO";
 const CLUSTERS = [
   {
     n: "01",
-    tint: "#818cf8",
+    tint: "#4ade80",
     title: "Web platforms",
     builds: "React · Tailwind · Node · Firebase · Supabase",
     out: "Complete products: storefronts, customer portals and dashboards with auth, real-time data and hosting — deployed, not demoed.",

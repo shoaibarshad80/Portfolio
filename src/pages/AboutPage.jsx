@@ -11,13 +11,13 @@ const PRINCIPLES = [
     n: "01",
     title: "Workflow first, code second",
     desc: "Before a single component exists, I map how the business actually runs — catalog, inquiry, order, restock. Farooq Agencies was drawn on paper before it was built in React.",
-    tint: "#818cf8",
+    tint: "#4ade80",
   },
   {
     n: "02",
     title: "Real users, early",
     desc: "Staging links and live deploys from week one, not a big reveal at the end. The medical platform ran in production while I was still iterating on it.",
-    tint: "#22d3ee",
+    tint: "#2dd4bf",
   },
   {
     n: "03",

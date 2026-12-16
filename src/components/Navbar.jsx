@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
 import { usePortfolio } from "../hooks/usePortfolio";
 import { getLenis } from "../hooks/useLenis";
 
@@ -15,6 +16,10 @@ const navLinks = [
   { label: "Certificates", to: "/certificates" },
   { label: "Contact", to: "/contact" },
 ];
+// Desktop bar shows the main pages; the rest live under "More"
+const PRIMARY = ["/about", "/skills", "/projects", "/services", "/contact"];
+const primaryLinks = navLinks.filter((l) => PRIMARY.includes(l.to));
+const moreLinks = navLinks.filter((l) => l.to !== "/" && !PRIMARY.includes(l.to));
 
 function SunIcon() {
   return (
@@ -40,6 +45,22 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
     /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
   );
   const location = useLocation();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef(null);
+  const moreActive = moreLinks.some((l) => location.pathname.startsWith(l.to));
+
+  // "More" menu: close on pick, outside click and Escape
+  useEffect(() => {
+    if (!moreOpen) return undefined;
+    const onDown = (e) => !moreRef.current?.contains(e.target) && setMoreOpen(false);
+    const onKey = (e) => e.key === "Escape" && setMoreOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [moreOpen]);
 
   useEffect(() => {
     let ticking = false;
@@ -79,7 +100,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
   useEffect(() => {
     if (!mobileOpen) return undefined;
     const onKey = (e) => e.key === "Escape" && setMobileOpen(false);
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onWide = (e) => e.matches && setMobileOpen(false);
     window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onWide);
@@ -133,31 +154,84 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
                 loading="eager"
               />
             </div>
-            <span className="font-display font-bold text-[13px] tracking-tight text-text-primary group-hover:text-accent-indigo transition-colors duration-300 hidden sm:inline-block">
+            <span className="font-display font-semibold text-[14px] tracking-tight whitespace-nowrap text-text-primary group-hover:text-accent-indigo transition-colors duration-300 hidden sm:inline-block">
               {personal.name}
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-0.5 lg:gap-1">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.end}
-                className={({ isActive }) =>
-                  `nav-link font-body text-[13px] font-medium ${isActive ? "active" : ""}`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+          <div className="hidden lg:flex items-center gap-1">
+            <div className="nav-track flex items-center rounded-full p-1">
+              {primaryLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.end}
+                  className={({ isActive }) => `nav-link font-body text-[13px] font-medium ${isActive ? "active" : ""}`}
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="nav-pill"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        />
+                      )}
+                      <span className="relative z-[1]">{link.label}</span>
+                    </>
+                  )}
+                </NavLink>
+              ))}
+
+              <div ref={moreRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setMoreOpen((o) => !o)}
+                  aria-expanded={moreOpen}
+                  aria-haspopup="true"
+                  className={`nav-link font-body text-[13px] font-medium flex items-center gap-1 ${moreActive ? "active" : ""}`}
+                >
+                  {moreActive && (
+                    <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                  )}
+                  <span className="relative z-[1]">More</span>
+                  <svg className={`relative z-[1] transition-transform duration-200 ${moreOpen ? "rotate-180" : ""}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                {moreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="nav-more absolute right-0 top-[calc(100%+10px)] min-w-[180px] rounded-2xl p-1.5"
+                    role="menu"
+                  >
+                    {moreLinks.map((link) => (
+                      <NavLink
+                        key={link.to}
+                        to={link.to}
+                        role="menuitem"
+                        onClick={() => setMoreOpen(false)}
+                        className={({ isActive }) => `nav-more-item ${isActive ? "active" : ""}`}
+                      >
+                        {link.label}
+                      </NavLink>
+                    ))}
+                  </motion.div>
+                )}
+              </div>
+            </div>
+
             <a
               href={`https://wa.me/${(personal.phone||"").replace(/\D/g, "")}?text=Hi%20${encodeURIComponent(personal.name.split(" ")[0])}!%20I%27d%20like%20to%20talk.`}
               target="_blank"
               rel="noreferrer"
-              className="btn-primary px-3.5 lg:px-4 py-1.5 rounded-full text-xs font-medium font-display transition-all hover:scale-[1.03] ml-1 glow-on-hover"
+              className="btn-primary ml-2 flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold font-body"
             >
-              Hire Me
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-[#04130a] opacity-50" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#04130a]" />
+              </span>
+              Hire me
             </a>
           </div>
 
@@ -186,7 +260,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="hit-expand md:hidden flex flex-col items-center justify-center gap-1.5 p-2.5 -m-1 w-10 h-10"
+              className="hit-expand lg:hidden flex flex-col items-center justify-center gap-1.5 p-2.5 -m-1 w-10 h-10"
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
             >
@@ -202,7 +276,7 @@ export default function Navbar({ theme = "dark", onToggleTheme }) {
           (root z-50) so it paints above the page and the FABs, while its
           z:-1 keeps it just under the bar (logo / theme / close stay visible). */}
       {mobileOpen && (
-        <div className="nav-menu-overlay md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
+        <div className="nav-menu-overlay lg:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
           <ul className="nm-list">
             {navLinks.map((link, i) => (
               <li key={link.to} style={{ "--i": i }}>
