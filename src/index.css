@@ -3512,3 +3512,69 @@ body.menu-open .fab-stack {
   .hero-clean-glow, #home .text-gradient-indigo { animation: none; }
 }
 
+/* ─── Robot hero (v45) ─────────────────────────────────────────────────── */
+.robot-stage-glow {
+  position: absolute;
+  inset: 8% 4% 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(ellipse 60% 50% at 42% 45%, rgba(74, 222, 128, 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 70% 70%, rgba(45, 212, 191, 0.1), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+.robot-skeleton {
+  position: absolute;
+  inset: 18% 16% 14%;
+  border-radius: 28px;
+  background: linear-gradient(110deg, rgb(var(--bg-card) / 0.5) 30%, rgb(var(--bg-hover) / 0.8) 50%, rgb(var(--bg-card) / 0.5) 70%);
+  background-size: 220% 100%;
+  border: 1px solid rgb(var(--border-subtle));
+  animation: robot-shimmer 1.6s linear infinite;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 18px;
+}
+.robot-skeleton span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgb(var(--text-muted));
+}
+@keyframes robot-shimmer { to { background-position: -120% 0; } }
+/* Targeting HUD (v46) */
+.robot-hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; z-index: 2; }
+.robot-hud.is-on { opacity: 1; }
+.robot-hud-box { position: absolute; left: 0; top: 0; will-change: transform; }
+.robot-hud-frame {
+  position: absolute; left: -26px; top: -26px; width: 52px; height: 52px;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.4), filter .3s;
+}
+.robot-hud-frame i { position: absolute; width: 12px; height: 12px; border: 0 solid rgba(74, 222, 128, .75); }
+.robot-hud-frame i:nth-child(1) { left: 0; top: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.robot-hud-frame i:nth-child(2) { right: 0; top: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.robot-hud-frame i:nth-child(3) { left: 0; bottom: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.robot-hud-frame i:nth-child(4) { right: 0; bottom: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.robot-hud-dot { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 9999px; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+.robot-hud-meta {
+  position: absolute; left: 34px; top: -24px; display: grid; gap: 2px; white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .08em;
+}
+.robot-hud-meta b { font-weight: 600; color: #4ade80; }
+.robot-hud-meta em { font-style: normal; color: rgb(var(--text-muted)); }
+.robot-hud.is-locked .robot-hud-frame { transform: scale(.62) rotate(45deg); filter: drop-shadow(0 0 6px rgba(74, 222, 128, .9)); }
+.robot-hud.is-locked .robot-hud-frame i { border-color: #86efac; }
+.robot-hud.is-locked .robot-hud-meta b { color: #bef264; animation: hud-blink .5s steps(2) infinite; }
+@keyframes hud-blink { 50% { opacity: .35; } }
+[data-theme="light"] .robot-hud-frame i { border-color: rgba(21, 128, 61, .8); }
+[data-theme="light"] .robot-hud-meta b { color: #15803d; }
+@media (prefers-reduced-motion: reduce) {
+  .robot-skeleton { animation: none; }
+  .robot-hud.is-locked .robot-hud-meta b { animation: none; }
+}
+.robot-canvas {
+  /* melt into the hero: soft oval fade, no rectangle edges anywhere */
+  -webkit-mask-image: radial-gradient(ellipse 68% 60% at 52% 46%, #000 55%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 60% at 52% 46%, #000 55%, rgba(0, 0, 0, 0.55) 72%, transparent 100%);
+}
+

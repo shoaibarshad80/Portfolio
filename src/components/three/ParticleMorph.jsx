@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Float, Line } from "@react-three/drei";
 import * as THREE from "three";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -278,13 +279,173 @@ function Cloud({ shapes, count, pointer, theme, onStage, onReady }) {
   );
 }
 
+/* ─── Orbit rings with satellites that leave light trails ─────────────── */
+const RINGS = [
+  { r: 2.2, tilt: [1.2, 0.2, 0], speed: 0.42, phase: 0, key: "a" },
+  { r: 2.6, tilt: [1.38, -0.55, 0.35], speed: -0.3, phase: 2.1, key: "b" },
+  { r: 1.9, tilt: [0.45, 0.95, -0.2], speed: 0.55, phase: 4.2, key: "a" },
+];
+
+function ringPoints(r) {
+  const pts = [];
+  for (let i = 0; i <= 128; i++) {
+    const a = (i / 128) * Math.PI * 2;
+    pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0));
+  }
+  return pts;
+}
+
+// Comet tail drawn along the ring itself — frame-rate independent, so a
+// dropped frame can never stretch it into a straight streak
+const TAIL = 28;
+const TAIL_ARC = 0.9; // radians
+
+function Ring({ ring, color, dark }) {
+  const sat = useRef(null);
+  const tail = useRef(null);
+  const points = useMemo(() => ringPoints(ring.r), [ring.r]);
+  const tailGeo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(TAIL * 3), 3));
+    const col = new Float32Array(TAIL * 3);
+    const head = new THREE.Color(color);
+    const fade = new THREE.Color(dark ? "#000000" : "#f5f8f6");
+    const tmp = new THREE.Color();
+    for (let k = 0; k < TAIL; k++) {
+      tmp.copy(fade).lerp(head, (k / (TAIL - 1)) ** 2);
+      col.set([tmp.r, tmp.g, tmp.b], k * 3);
+    }
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    return g;
+  }, [color, dark]);
+  useEffect(() => () => tailGeo.dispose(), [tailGeo]);
+
+  useFrame((state) => {
+    const dir = Math.sign(ring.speed);
+    const a = state.clock.elapsedTime * ring.speed + ring.phase;
+    sat.current?.position.set(Math.cos(a) * ring.r, Math.sin(a) * ring.r, 0);
+    const geo = tail.current?.geometry;
+    if (!geo) return;
+    const attr = geo.attributes.position;
+    for (let k = 0; k < TAIL; k++) {
+      const ak = a - dir * TAIL_ARC * (1 - k / (TAIL - 1));
+      attr.setXYZ(k, Math.cos(ak) * ring.r, Math.sin(ak) * ring.r, 0);
+    }
+    attr.needsUpdate = true;
+  });
+
+  return (
+    <group rotation={ring.tilt}>
+      <Line points={points} color={color} lineWidth={1} transparent opacity={dark ? 0.2 : 0.3} />
+      <line ref={tail} geometry={tailGeo}>
+        <lineBasicMaterial vertexColors transparent depthWrite={false} blending={dark ? THREE.AdditiveBlending : THREE.NormalBlending} />
+      </line>
+      <mesh ref={sat}>
+        <sphereGeometry args={[0.055, 16, 16]} />
+        <meshBasicMaterial color={color} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ─── Small wireframe solids drifting around the cloud ─────────────────── */
+const DEBRIS = [
+  { pos: [-2.6, 1.4, -0.6], geo: "octa", s: 0.22, key: "a" },
+  { pos: [2.5, 1.7, -1.2], geo: "ico", s: 0.2, key: "b" },
+  { pos: [2.3, -1.6, 0.4], geo: "tetra", s: 0.24, key: "a" },
+  { pos: [-2.2, -1.8, -1], geo: "ico", s: 0.16, key: "b" },
+  { pos: [0.2, 2.45, -1.6], geo: "tetra", s: 0.14, key: "a" },
+];
+
+function Debris({ item, color, dark }) {
+  const ref = useRef(null);
+  useFrame((_, delta) => {
+    if (!ref.current) return;
+    ref.current.rotation.x += delta * 0.35;
+    ref.current.rotation.y += delta * 0.5;
+  });
+  return (
+    <Float speed={1.4} rotationIntensity={0.6} floatIntensity={1.1}>
+      <mesh ref={ref} position={item.pos} scale={item.s}>
+        {item.geo === "octa" && <octahedronGeometry args={[1, 0]} />}
+        {item.geo === "ico" && <icosahedronGeometry args={[1, 0]} />}
+        {item.geo === "tetra" && <tetrahedronGeometry args={[1, 0]} />}
+        <meshBasicMaterial color={color} wireframe transparent opacity={dark ? 0.7 : 0.8} />
+      </mesh>
+    </Float>
+  );
+}
+
+/* ─── Deep starfield for parallax depth ────────────────────────────────── */
+function Stars({ count, color, dark }) {
+  const ref = useRef(null);
+  const positions = useMemo(() => {
+    const arr = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = 5 + hash(i + 9.1) * 5;
+      const th = hash(i + 4.4) * Math.PI * 2;
+      const ph = Math.acos(2 * hash(i + 7.7) - 1);
+      arr[i * 3] = r * Math.sin(ph) * Math.cos(th);
+      arr[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * 0.6;
+      arr[i * 3 + 2] = -Math.abs(r * Math.cos(ph)) - 1;
+    }
+    return arr;
+  }, [count]);
+  useFrame((_, delta) => {
+    if (ref.current) ref.current.rotation.z += delta * 0.01;
+  });
+  return (
+    <points ref={ref}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial color={color} size={0.03} sizeAttenuation transparent opacity={dark ? 0.55 : 0.35} depthWrite={false} />
+    </points>
+  );
+}
+
+/* ─── Camera drifts with the pointer: real parallax between layers ─────── */
+function CameraRig({ pointer }) {
+  useFrame((state, delta) => {
+    const cam = state.camera;
+    const px = pointer.current.active ? pointer.current.x : Math.sin(state.clock.elapsedTime * 0.2) * 0.3;
+    const py = pointer.current.active ? pointer.current.y : Math.cos(state.clock.elapsedTime * 0.17) * 0.2;
+    cam.position.x = THREE.MathUtils.damp(cam.position.x, px * 0.7, 2, delta);
+    cam.position.y = THREE.MathUtils.damp(cam.position.y, py * 0.45, 2, delta);
+    cam.lookAt(0, 0, 0);
+  });
+  return null;
+}
+
+function Scene({ shapes, count, pointer, theme, lite, onStage, onReady }) {
+  const pal = THEMES[theme] || THEMES.dark;
+  const dark = theme !== "light";
+  const rings = lite ? RINGS.slice(0, 2) : RINGS;
+  const debris = lite ? DEBRIS.slice(0, 3) : DEBRIS;
+  return (
+    <>
+      <CameraRig pointer={pointer} />
+      <Stars count={lite ? 300 : 700} color={pal.b} dark={dark} />
+      {rings.map((r, i) => (
+        <Ring key={i} ring={r} color={pal[r.key]} dark={dark} />
+      ))}
+      {debris.map((d, i) => (
+        <Debris key={i} item={d} color={pal[d.key]} dark={dark} />
+      ))}
+      <Cloud shapes={shapes} count={count} pointer={pointer} theme={theme} onStage={onStage} onReady={onReady} />
+    </>
+  );
+}
+
 export default function ParticleMorph({ initials = "SA", onStage, onReady }) {
   const wrap = useRef(null);
   const [visible, setVisible] = useState(true);
   const [shapes, setShapes] = useState(null);
   const pointer = useCanvasPointer(wrap);
   const theme = useTheme();
-  const count = typeof window !== "undefined" && window.innerWidth < 1024 ? 4000 : 7000;
+  const w = typeof window !== "undefined" ? window.innerWidth : 1280;
+  const lite = w < 1024;
+  const count = w < 768 ? 2600 : lite ? 4000 : 7000;
 
   // Build the four forms once the display font is ready (text uses it)
   useEffect(() => {
@@ -317,10 +478,10 @@ export default function ParticleMorph({ initials = "SA", onStage, onReady }) {
         <Canvas
           frameloop={visible ? "always" : "never"}
           dpr={[1, 1.75]}
-          camera={{ position: [0, 0, 6], fov: 40 }}
+          camera={{ position: [0, 0, 6.6], fov: 42 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         >
-          <Cloud shapes={shapes} count={count} pointer={pointer} theme={theme} onStage={onStage} onReady={onReady} />
+          <Scene shapes={shapes} count={count} pointer={pointer} theme={theme} lite={lite} onStage={onStage} onReady={onReady} />
         </Canvas>
       )}
     </div>
